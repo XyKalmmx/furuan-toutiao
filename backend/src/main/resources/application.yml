@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: furuantoutiao
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/furuantoutiao?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123456
+
+mybatis-plus:
+  # Mapper XML 位置（复杂查询使用，单表 CRUD 由 BaseMapper 提供）
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+jwt:
+  # HS256 签名密钥，长度需不少于 32 字节；生产环境通过环境变量 JWT_SECRET 注入
+  secret: ${JWT_SECRET:furuantoutiao-jwt-secret-key-change-me-in-production-2026}
+  # Token 有效期（秒），默认 2 小时
+  expire-seconds: 7200

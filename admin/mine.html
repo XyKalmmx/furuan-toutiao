@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的投稿 · 福软头条管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-menu="mine">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">福</span>
+      <span class="admin-brand-text">
+        <strong>福软头条</strong>
+        <span>内容管理后台</span>
+      </span>
+    </a>
+    <nav class="admin-menu" data-admin-menu aria-label="后台菜单">
+      <a class="menu-item" data-menu-key="dashboard" data-roles="ADMIN" href="dashboard.html">数据看板</a>
+      <a class="menu-item" data-menu-key="publish" data-roles="EDITOR,ADMIN" href="publish.html">发布新闻</a>
+      <a class="menu-item" data-menu-key="mine" data-roles="EDITOR,ADMIN" href="mine.html">我的投稿</a>
+      <a class="menu-item" data-menu-key="audit" data-roles="AUDITOR,ADMIN" href="audit-list.html">待审核新闻</a>
+      <a class="menu-item" data-menu-key="system" data-roles="ADMIN,AUDITOR" href="system-manage.html">系统管理</a>
+      <a class="menu-item" href="../client/index.html">返回前台</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-header">
+      <h1>我的投稿</h1>
+      <div class="admin-user">
+        <span class="avatar" data-admin-avatar>稿</span>
+        <span><span data-admin-user-name>内容编辑</span> · <span data-admin-user-role>管理员</span></span>
+        <button class="admin-link-btn" type="button" data-admin-logout>退出</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-notice" data-page-guard role="alert" hidden></div>
+
+      <section class="panel" data-mine-panel>
+        <div class="panel-head">
+          <h2>本人稿件</h2>
+          <span class="muted" data-mine-count>加载中…</span>
+        </div>
+
+        <div class="admin-toolbar">
+          <span class="admin-toolbar-label">状态</span>
+          <select class="admin-select" data-mine-status>
+            <option value="">全部状态</option>
+            <option value="DRAFT">草稿（DRAFT）</option>
+            <option value="PENDING">待审核（PENDING）</option>
+            <option value="REJECTED">已驳回（REJECTED）</option>
+            <option value="APPROVED">已通过（APPROVED）</option>
+            <option value="PUBLISHED">已发布（PUBLISHED）</option>
+            <option value="TAKEN_DOWN">已撤下（TAKEN_DOWN）</option>
+          </select>
+          <button class="admin-btn admin-btn-primary" type="button" data-mine-query>查询</button>
+          <button class="admin-btn admin-btn-ghost" type="button" data-mine-refresh>刷新</button>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>新闻标题</th>
+              <th>状态</th>
+              <th>提交时间</th>
+              <th>驳回原因</th>
+              <th>创建时间</th>
+            </tr>
+          </thead>
+          <tbody data-mine-body>
+            <tr><td colspan="5" class="admin-empty">加载中…</td></tr>
+          </tbody>
+        </table>
+
+        <p class="admin-hint">
+          数据来源：GET /api/news/mine（按登录 Token 只返回本人稿件）。
+          已驳回（REJECTED）的稿件会显示最近一次审核意见，修改后可重新提交；审核通过后仍需管理员发布，C 端才可见。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mine.js"></script>
+</body>
+</html>

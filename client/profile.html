@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人中心 · 福软头条</title>
+  <meta name="description" content="福软头条个人中心：管理个人资料、我的评论与校园投稿。">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var user = JSON.parse(localStorage.getItem('ft_user') || 'null');
+        if (!user) {
+          document.documentElement.style.visibility = 'hidden';
+          location.replace('login.html?redirect=' + encodeURIComponent('profile.html' + location.search));
+        }
+      } catch (e) {
+        location.replace('login.html?redirect=profile.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="福软头条首页">
+        <span class="brand-mark" aria-hidden="true">福</span>
+        <span class="brand-text">
+          <span class="site-name">福软头条</span>
+          <span class="site-sub">Fuzhou Software Vocational College</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="栏目导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="index.html?cat=campus">校园动态</a>
+        <a class="nav-link" href="index.html?cat=notice">通知公告</a>
+        <a class="nav-link" href="index.html?cat=research">教学科研</a>
+        <a class="nav-link" href="index.html?cat=activity">学生活动</a>
+        <a class="nav-link" href="index.html?cat=career">招生就业</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-form" id="searchForm" action="index.html" method="get" role="search">
+          <input class="search-input" id="searchInput" type="search" name="kw" placeholder="搜索新闻、通知…" autocomplete="off" aria-label="搜索新闻">
+          <button class="search-btn" type="submit" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div class="user-menu" id="userMenu">
+          <button class="user-trigger" id="userTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="headerAvatar">阿</span>
+            <span class="user-name" id="headerName">阿泽</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="dropdown" id="userDropdown" role="menu">
+            <div class="dropdown-user">
+              <strong id="dropdownName">阿泽</strong>
+              <span id="dropdownAccount">user01 · 普通用户</span>
+            </div>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c.7-4 3.6-6 7.5-6s6.8 2 7.5 6"></path>
+              </svg>
+              个人中心
+            </a>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=comments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-6.2A8.5 8.5 0 1 1 21 12Z"></path>
+              </svg>
+              我的评论
+            </a>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=submissions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>
+              </svg>
+              我的投稿
+            </a>
+            <div class="dropdown-sep"></div>
+            <button class="dropdown-item" id="logoutBtn" type="button" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"></path>
+              </svg>
+              退出登录
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <section class="profile-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+          <span class="current">个人中心</span>
+        </nav>
+        <h1 class="profile-hero-title">个人中心</h1>
+        <p class="profile-hero-sub">管理资料、评论与投稿，记录你的福软足迹。</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="profile-card" aria-label="用户信息">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar">阿</div>
+          <span class="profile-avatar-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 12 4 4 8-8"></path></svg>
+          </span>
+        </div>
+        <div class="profile-user">
+          <div class="profile-name-row">
+            <h2 class="profile-name" id="profileName">阿泽</h2>
+            <span class="role-tag" id="profileRole">普通用户</span>
+          </div>
+          <p class="profile-account" id="profileAccount">账号：user01</p>
+        </div>
+        <div class="profile-stats">
+          <div class="stat">
+            <span class="stat-num" id="statComments">0</span>
+            <span class="stat-label">我的评论</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statSubmissions">0</span>
+            <span class="stat-label">我的投稿</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="profile-layout" id="profileLayout">
+        <aside class="side-card" aria-label="个人中心导航">
+          <nav class="side-nav">
+            <a class="side-link is-active" href="profile.html?tab=info" data-tab="info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c.7-4 3.6-6 7.5-6s6.8 2 7.5 6"></path></svg>
+              我的资料
+            </a>
+            <a class="side-link" href="profile.html?tab=comments" data-tab="comments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-6.2A8.5 8.5 0 1 1 21 12Z"></path></svg>
+              我的评论
+              <span class="badge side-badge" id="sideCommentBadge">0</span>
+            </a>
+            <a class="side-link" href="profile.html?tab=submissions" data-tab="submissions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+              我的投稿
+            </a>
+            <a class="side-link" href="profile.html?tab=submit" data-tab="submit" data-new>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              我要投稿
+            </a>
+          </nav>
+          <div class="side-sep"></div>
+          <button class="side-link side-action" id="logoutSide" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"></path></svg>
+            退出登录
+          </button>
+          <button class="side-link side-action" id="deactivateBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m7 7 10 10"></path></svg>
+            注销账号
+          </button>
+          <div class="side-tip">
+            <strong>小提示</strong><br>
+            投稿通过审核后由管理员发布，发布前可在「我的投稿」查看状态。
+          </div>
+        </aside>
+
+        <div class="profile-content">
+          <!-- 我的资料 -->
+          <section class="panel is-active" id="panel-info" aria-labelledby="infoTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="infoTitle">我的资料</h2>
+                <p class="panel-desc">完善个人资料，让评论与投稿更具辨识度。</p>
+              </div>
+            </div>
+
+            <form class="profile-form" id="infoForm" novalidate>
+              <div class="avatar-editor span-2">
+                <div class="avatar-preview" id="avatarPreview">阿</div>
+                <div class="meta">
+                  <strong>个人头像</strong>
+                  <span>支持 JPG / PNG，文件不超过 2MB</span>
+                  <div class="actions">
+                    <button class="btn btn-outline btn-sm" id="pickAvatar" type="button">更换头像</button>
+                    <button class="btn btn-ghost btn-sm" id="resetAvatar" type="button">恢复默认</button>
+                  </div>
+                </div>
+                <input id="avatarInput" type="file" accept="image/jpeg,image/png" hidden>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="infoAccount">账号</label>
+                <input class="input" id="infoAccount" type="text" value="user01" readonly>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="infoNickname">昵称<span class="req">*</span></label>
+                <input class="input" id="infoNickname" type="text" maxlength="20" placeholder="1–20 个字符">
+                <span class="field-error" id="infoNicknameError"></span>
+              </div>
+
+              <div class="field">
+                <label class="field-label">手机号</label>
+                <div class="contact-line">
+                  <span class="val" id="phoneVal">未绑定</span>
+                  <button class="btn-line" id="editPhone" type="button">修改</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label">邮箱</label>
+                <div class="contact-line">
+                  <span class="val" id="emailVal">未绑定</span>
+                  <button class="btn-line" id="editEmail" type="button">修改</button>
+                </div>
+              </div>
+
+              <div class="form-actions span-2">
+                <button class="btn btn-primary" type="submit">保存资料</button>
+                <span class="field-hint" id="profileSavedHint">资料修改后记得保存</span>
+              </div>
+            </form>
+          </section>
+
+          <!-- 我的评论 -->
+          <section class="panel" id="panel-comments" aria-labelledby="commentsTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="commentsTitle">我的评论</h2>
+                <p class="panel-desc">你发表的评论会同步展示在新闻详情页。</p>
+              </div>
+            </div>
+
+            <div class="filter-row">
+              <div class="chip-group" id="commentChips">
+                <button class="chip is-active" type="button" data-ccat="all">全部</button>
+                <button class="chip" type="button" data-ccat="campus">校园动态</button>
+                <button class="chip" type="button" data-ccat="activity">学生活动</button>
+                <button class="chip" type="button" data-ccat="career">招生就业</button>
+              </div>
+              <div class="mini-search">
+                <input id="commentSearch" type="search" placeholder="搜索评论或新闻标题" aria-label="搜索我的评论">
+                <button id="commentSearchBtn" type="button" aria-label="搜索">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="my-comment-list" id="myCommentList"></div>
+
+            <div class="empty-state" id="commentsEmpty">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-6.2A8.5 8.5 0 1 1 21 12Z"></path></svg>
+              </div>
+              <p class="empty-title">还没有找到评论</p>
+              <p class="empty-desc">去新闻详情页看看，参与讨论吧。</p>
+              <a class="btn btn-outline btn-sm" href="index.html">去逛逛</a>
+            </div>
+
+            <p class="field-hint" style="margin-top:18px;">共 <span id="commentsTotal">0</span> 条评论 · 删除后将同步从新闻详情页移除</p>
+            <nav class="pagination" id="commentPager" aria-label="评论分页" hidden></nav>
+          </section>
+
+          <!-- 我的投稿 -->
+          <section class="panel" id="panel-submissions" aria-labelledby="submissionsTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="submissionsTitle">我的投稿</h2>
+                <p class="panel-desc">查看稿件进度，被驳回的稿件可按意见修改后重新提交。</p>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" id="newSubmissionBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                写一篇投稿
+              </button>
+            </div>
+
+            <div class="submission-tabs" id="submissionTabs">
+              <button class="sub-tab is-active" type="button" data-status="all">全部<span class="num" id="subCountAll">0</span></button>
+              <button class="sub-tab" type="button" data-status="draft">草稿<span class="num" id="subCountDraft">0</span></button>
+              <button class="sub-tab" type="button" data-status="pending">待审核<span class="num" id="subCountPending">0</span></button>
+              <button class="sub-tab" type="button" data-status="rejected">已驳回<span class="num" id="subCountRejected">0</span></button>
+              <button class="sub-tab" type="button" data-status="published">已发布<span class="num" id="subCountPublished">0</span></button>
+            </div>
+
+            <div class="submission-list" id="submissionList"></div>
+
+            <div class="empty-state" id="submissionsEmpty">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+              </div>
+              <p class="empty-title">这个状态下还没有稿件</p>
+              <p class="empty-desc">写一篇校园新闻，把你的观察分享给更多人。</p>
+              <button class="btn btn-outline btn-sm" type="button" data-goto-submit>我要投稿</button>
+            </div>
+          </section>
+
+          <!-- 我要投稿 -->
+          <section class="panel" id="panel-submit" aria-labelledby="submitTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="submitTitle">我要投稿</h2>
+                <p class="panel-desc">稿件提交后进入审核，审核期间不可修改；被驳回后可修改重提。</p>
+              </div>
+            </div>
+
+            <div class="reject-banner" id="rejectBanner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17h.01"></path></svg>
+              <span id="rejectBannerText"></span>
+            </div>
+
+            <form class="submit-form" id="submitForm" novalidate>
+              <div class="field">
+                <label class="field-label" for="newsTitle">标题<span class="req">*</span></label>
+                <input class="input" id="newsTitle" type="text" maxlength="50" placeholder="一句话说清稿件主题">
+                <div class="field-label" style="justify-content:flex-end;font-weight:400;">
+                  <span class="field-hint"><span id="titleCount">0</span> / 50</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="newsCategory">所属栏目<span class="req">*</span></label>
+                <select class="select" id="newsCategory">
+                  <option value="">请选择栏目</option>
+                  <option value="campus">校园动态</option>
+                  <option value="notice">通知公告</option>
+                  <option value="research">教学科研</option>
+                  <option value="activity">学生活动</option>
+                  <option value="career">招生就业</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="newsSummary">摘要<span class="req">*</span></label>
+                <textarea class="textarea" id="newsSummary" maxlength="200" placeholder="用两句话概括稿件内容，将展示在新闻列表中"></textarea>
+                <div class="field-label" style="justify-content:flex-end;font-weight:400;">
+                  <span class="field-hint"><span id="summaryCount">0</span> / 200</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label">正文<span class="req">*</span></label>
+                <div class="editor-shell">
+                  <div class="editor-toolbar" role="toolbar" aria-label="正文编辑工具栏">
+                    <button type="button" data-cmd="bold" title="加粗">B</button>
+                    <button type="button" data-cmd="italic" title="斜体" style="font-style:italic;">I</button>
+                    <button type="button" data-cmd="formatBlock" data-value="h2" title="小标题">H</button>
+                    <span class="tb-sep"></span>
+                    <button type="button" data-cmd="insertUnorderedList" title="无序列表">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+                    </button>
+                    <button type="button" data-cmd="createLink" title="插入链接">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>
+                    </button>
+                    <button type="button" data-cmd="formatBlock" data-value="blockquote" title="引用">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h4v4H7zM7 13c0 2 1 3 3 4M14 7h4v4h-4zM14 13c0 2 1 3 3 4"></path></svg>
+                    </button>
+                    <span class="tb-sep"></span>
+                    <button type="button" data-cmd="removeFormat" title="清除格式">Tx</button>
+                  </div>
+                  <div class="editor-area" id="newsContent" contenteditable="true" data-placeholder="从这里开始写正文，支持加粗、小标题、列表与引用…" role="textbox" aria-multiline="true"></div>
+                </div>
+              </div>
+
+              <div class="upload-grid">
+                <div>
+                  <span class="field-label">封面图<span class="req">*</span></span>
+                  <label class="upload-box" for="coverInput">
+                    <span class="upload-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"></path><path d="m4 15 5-5 4 4 3-3 4 4"></path><circle cx="9" cy="9" r="1.4"></circle></svg>
+                    </span>
+                    <span class="upload-text">
+                      <strong>上传封面图</strong>
+                      <span>JPG / PNG，建议 16:9，不超过 2MB</span>
+                    </span>
+                  </label>
+                  <input id="coverInput" type="file" accept="image/jpeg,image/png" hidden>
+                  <div class="upload-preview" id="coverPreview">
+                    <img id="coverPreviewImg" src="" alt="封面预览" width="800" height="450">
+                    <span id="coverPreviewName">cover.jpg</span>
+                    <button type="button" id="coverRemove">移除</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">附件</span>
+                  <label class="upload-box" for="attachmentInput">
+                    <span class="upload-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>
+                    </span>
+                    <span class="upload-text">
+                      <strong>上传附件</strong>
+                      <span>PDF / Word / Excel，不超过 10MB</span>
+                    </span>
+                  </label>
+                  <input id="attachmentInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" hidden>
+                  <div class="upload-preview" id="attachmentPreview">
+                    <span id="attachmentPreviewName">附件.pdf</span>
+                    <button type="button" id="attachmentRemove">移除</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-actions">
+                <span class="left" id="lastSaved">上次保存：—</span>
+                <div class="right">
+                  <button class="btn btn-outline" id="saveDraft" type="button">存草稿</button>
+                  <button class="btn btn-primary" id="submitReview" type="button">提交审核</button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">福</span>
+            <span class="brand-text">
+              <span class="site-name">福软头条</span>
+              <span class="site-sub">Fuzhou Software Vocational College</span>
+            </span>
+          </a>
+          <p class="footer-desc">福州软件职业技术学院官方新闻门户。聚焦校园动态、教学科研与师生故事，记录福软每一步成长。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">快速导航</h3>
+          <nav class="footer-links" aria-label="页脚导航">
+            <a href="index.html">首页</a>
+            <a href="index.html?cat=campus">校园动态</a>
+            <a href="index.html?cat=notice">通知公告</a>
+            <a href="index.html?cat=activity">学生活动</a>
+            <a href="index.html?cat=career">招生就业</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">服务与帮助</h3>
+          <nav class="footer-links" aria-label="服务导航">
+            <a href="profile.html?tab=submit">我要投稿</a>
+            <a href="profile.html?tab=comments">我的评论</a>
+            <a href="profile.html?tab=submissions">我的投稿</a>
+            <a href="index.html">返回首页</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 福州软件职业技术学院 · 党委宣传部主办<span class="footer-sep">|</span>闽ICP备12005417号-1</p>
+        <p>福软融媒体中心维护<span class="footer-sep">|</span>投稿邮箱：news@fzrj.edu.cn</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirmTitle">确认操作</h3>
+        <button class="modal-close" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="confirmBody">确定要继续吗？</div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" type="button" data-close>取消</button>
+        <button class="btn btn-primary btn-sm" type="button" id="confirmOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="formModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="formModalTitle">编辑</h3>
+        <button class="modal-close" type="button" data-form-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="formModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" type="button" data-form-close>取消</button>
+        <button class="btn btn-primary btn-sm" type="button" id="formModalOk">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var api = window.FT && window.FT.api;
+      if (!api) return;
+      var $ = function (id) { return document.getElementById(id); };
+      var token = api.getToken();
+      var user = api.getCurrentUser();
+      if (!token || !user) {
+        location.replace('login.html?redirect=' + encodeURIComponent('profile.html' + location.search));
+        return;
+      }
+
+      var params = new URLSearchParams(location.search);
+      var toastRoot = $('toastRoot');
+      var canPublish = user.role === 'EDITOR' || user.role === 'ADMIN';
+      var categories = [];
+      var comments = [];
+      var submissions = [];
+      var commentState = { cat: 'all', kw: '', page: 1, pageSize: 5 };
+      var submissionState = { status: 'all' };
+      var submitting = false;
+      var displayName = user.nickname || user.username || '用户';
+
+      var ROLE_TEXT = { USER: '普通用户', EDITOR: '内容编辑', AUDITOR: '审核员', ADMIN: '管理员' };
+      var STATUS_MAP = {
+        DRAFT: { text: '草稿', cls: 'status-draft' },
+        PENDING: { text: '待审核', cls: 'status-pending' },
+        REJECTED: { text: '已驳回', cls: 'status-rejected' },
+        APPROVED: { text: '已通过待发布', cls: 'status-pending' },
+        PUBLISHED: { text: '已发布', cls: 'status-published' },
+        TAKEN_DOWN: { text: '已撤下', cls: 'status-rejected' }
+      };
+
+      function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function toast(message, type) {
+        if (!message || !toastRoot) return;
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type === 'error' ? 'is-error' : 'is-success');
+        var icon = type === 'error'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17h.01"></path></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>';
+        el.innerHTML = icon + '<span>' + esc(message) + '</span>';
+        toastRoot.appendChild(el);
+        setTimeout(function () {
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.remove(); }, 220);
+        }, 2600);
+      }
+
+      function nowTime() {
+        var d = new Date();
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      /* ---------- 身份展示 ---------- */
+      function renderIdentity() {
+        displayName = user.nickname || user.username || '用户';
+        var initial = displayName.charAt(0);
+        if ($('profileName')) $('profileName').textContent = displayName;
+        if ($('headerName')) $('headerName').textContent = displayName;
+        if ($('dropdownName')) $('dropdownName').textContent = displayName;
+        if ($('dropdownAccount')) $('dropdownAccount').textContent = (user.account || user.username || '') + ' · ' + (user.roleText || ROLE_TEXT[user.role] || '普通用户');
+        if ($('profileRole')) $('profileRole').textContent = user.roleText || ROLE_TEXT[user.role] || '普通用户';
+        if ($('profileAccount')) $('profileAccount').textContent = '账号：' + (user.account || user.username || '');
+        if ($('profileAvatar')) $('profileAvatar').textContent = initial;
+        if ($('headerAvatar')) $('headerAvatar').textContent = initial;
+        if ($('infoAccount')) $('infoAccount').value = user.account || user.username || '';
+        if ($('infoNickname')) {
+          $('infoNickname').value = displayName;
+          $('infoNickname').readOnly = true;
+        }
+        if ($('phoneVal')) $('phoneVal').textContent = '未绑定';
+        if ($('emailVal')) $('emailVal').textContent = '未绑定';
+        // 资料修改/头像/绑定信息修改本期无后端接口，避免假交互
+        ['editPhone', 'editEmail', 'pickAvatar', 'resetAvatar'].forEach(function (id) {
+          var el = $(id);
+          if (el) el.style.display = 'none';
+        });
+        if ($('profileSavedHint')) $('profileSavedHint').textContent = '当前版本仅展示账号资料，在线修改资料列入后续版本';
+        var infoForm = $('infoForm');
+        if (infoForm) {
+          var saveBtn = infoForm.querySelector('button[type="submit"]');
+          if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = '资料修改列入后续版本';
+          }
+          infoForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            toast('资料修改功能列入后续版本', 'error');
+          });
+        }
+        var uploadGrid = document.querySelector('.upload-grid');
+        if (uploadGrid) uploadGrid.style.display = 'none';
+      }
+
+      renderIdentity();
+
+      /* ---------- 顶部用户菜单 / 退出 ---------- */
+      function logout() {
+        if (!window.confirm('退出后需要重新登录才能发表评论和投稿，确定继续吗？')) return;
+        api.clearSession();
+        toast('已退出登录');
+        setTimeout(function () { location.href = 'index.html'; }, 300);
+      }
+
+      (function initDropdown() {
+        var trigger = $('userTrigger');
+        var dropdown = $('userDropdown');
+        if (!trigger || !dropdown) return;
+        function toggle(open) {
+          var willOpen = typeof open === 'boolean' ? open : !dropdown.classList.contains('is-open');
+          dropdown.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
+        }
+        trigger.addEventListener('click', function (event) {
+          event.stopPropagation();
+          toggle();
+        });
+        dropdown.addEventListener('click', function (event) { event.stopPropagation(); });
+        document.addEventListener('click', function () { toggle(false); });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') toggle(false);
+        });
+        var logoutBtn = $('logoutBtn');
+        if (logoutBtn) logoutBtn.addEventListener('click', function () { toggle(false); logout(); });
+      })();
+
+      if ($('logoutSide')) $('logoutSide').addEventListener('click', logout);
+      if ($('deactivateBtn')) {
+        $('deactivateBtn').addEventListener('click', function () {
+          toast('注销账号功能列入后续版本，本期不提供在线注销', 'error');
+        });
+      }
+
+      /* ---------- Tab 切换 ---------- */
+      if (!canPublish) {
+        var submitLink = document.querySelector('.side-link[data-tab="submit"]');
+        if (submitLink) submitLink.style.display = 'none';
+        var newBtn = $('newSubmissionBtn');
+        if (newBtn) newBtn.style.display = 'none';
+      }
+
+      var panels = {
+        info: $('panel-info'),
+        comments: $('panel-comments'),
+        submissions: $('panel-submissions'),
+        submit: $('panel-submit')
+      };
+      var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.side-link[data-tab]'));
+      var currentTab = 'info';
+
+      function updateUrl(tab) {
+        try {
+          history.replaceState(null, '', 'profile.html?tab=' + encodeURIComponent(tab));
+        } catch (e) {
+          /* 忽略 */
+        }
+      }
+
+      function setTab(tab, options) {
+        if (!panels[tab]) return;
+        if (tab === 'submit' && !canPublish) {
+          toast('仅内容编辑或管理员可以投稿', 'error');
+          return;
+        }
+        currentTab = tab;
+        Object.keys(panels).forEach(function (key) {
+          panels[key].classList.toggle('is-active', key === tab);
+        });
+        sideLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.dataset.tab === tab);
+        });
+        if (!options || options.updateUrl !== false) updateUrl(tab);
+        if (options && options.scroll && $('profileLayout')) {
+          $('profileLayout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      sideLinks.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          setTab(link.dataset.tab, { scroll: true });
+        });
+      });
+
+      var initialTab = params.get('tab');
+      if (!panels[initialTab] || (initialTab === 'submit' && !canPublish)) initialTab = 'info';
+      setTab(initialTab, { updateUrl: false });
+
+      /* ---------- 我的评论（真实接口） ---------- */
+      function renderComments() {
+        var list = comments.filter(function (item) {
+          var catOK = commentState.cat === 'all' || item.cat === commentState.cat;
+          var kw = commentState.kw.toLowerCase();
+          var kwOK = !kw || item.content.toLowerCase().indexOf(kw) > -1 || item.newsTitle.toLowerCase().indexOf(kw) > -1;
+          return catOK && kwOK;
+        });
+        var totalPages = Math.max(1, Math.ceil(list.length / commentState.pageSize));
+        if (commentState.page > totalPages) commentState.page = totalPages;
+        var start = (commentState.page - 1) * commentState.pageSize;
+        var pageList = list.slice(start, start + commentState.pageSize);
+
+        $('myCommentList').innerHTML = pageList.map(function (item) {
+          return '<div class="my-comment" data-comment="' + esc(item.id) + '">' +
+            '<div class="my-comment-top">' +
+              '<a class="my-comment-news" href="detail.html?id=' + encodeURIComponent(item.newsId) + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>' +
+                esc(item.newsTitle) +
+              '</a>' +
+              '<span class="comment-time">' + esc(item.time) + '</span>' +
+            '</div>' +
+            '<p class="my-comment-text">' + esc(item.content) + '</p>' +
+            '<div class="my-comment-foot">' +
+              '<span>' + esc(item.catName) + '</span>' +
+              '<button type="button" data-comment-delete="' + esc(item.id) + '">删除评论</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        $('commentsEmpty').classList.toggle('is-visible', list.length === 0);
+        $('commentsTotal').textContent = String(comments.length);
+        $('statComments').textContent = String(comments.length);
+        $('sideCommentBadge').textContent = String(comments.length);
+
+        var pager = $('commentPager');
+        pager.hidden = list.length <= commentState.pageSize;
+        if (pager.hidden) {
+          pager.innerHTML = '';
+        } else {
+          pager.innerHTML =
+            '<button class="page-btn" type="button" data-cpage="' + (commentState.page - 1) + '"' + (commentState.page === 1 ? ' disabled' : '') + '>上一页</button>' +
+            '<span class="page-info">第 ' + commentState.page + ' / ' + totalPages + ' 页</span>' +
+            '<button class="page-btn" type="button" data-cpage="' + (commentState.page + 1) + '"' + (commentState.page === totalPages ? ' disabled' : '') + '>下一页</button>';
+        }
+      }
+
+      function loadMyComments() {
+        api.http.get('/api/comment/mine', { params: { page: 1, pageSize: 50 } }).then(function (response) {
+          var data = (response.data && response.data.data) || {};
+          comments = (data.list || []).map(function (row) {
+            return {
+              id: row.commentId,
+              content: row.content || '',
+              newsId: row.newsId,
+              newsTitle: row.newsTitle || '新闻已删除',
+              cat: api.slugByCategoryId(categories, row.categoryId),
+              catName: row.categoryName || '未分类',
+              time: api.formatDateTime(row.createTime)
+            };
+          });
+          renderComments();
+        }, function (error) {
+          comments = [];
+          renderComments();
+          toast(api.errorMessage(error, '我的评论加载失败'), 'error');
+        });
+      }
+
+      $('commentPager').addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-cpage]');
+        if (!btn || btn.disabled) return;
+        commentState.page = Number(btn.dataset.cpage);
+        renderComments();
+      });
+      $('commentChips').addEventListener('click', function (event) {
+        var chip = event.target.closest('[data-ccat]');
+        if (!chip) return;
+        commentState.cat = chip.dataset.ccat;
+        commentState.page = 1;
+        $('commentChips').querySelectorAll('.chip').forEach(function (item) {
+          item.classList.toggle('is-active', item === chip);
+        });
+        renderComments();
+      });
+      $('commentSearch').addEventListener('input', function () {
+        commentState.kw = $('commentSearch').value.trim();
+        commentState.page = 1;
+        renderComments();
+      });
+      $('commentSearchBtn').addEventListener('click', function () {
+        commentState.kw = $('commentSearch').value.trim();
+        commentState.page = 1;
+        renderComments();
+      });
+      $('myCommentList').addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-comment-delete]');
+        if (!btn) return;
+        var id = Number(btn.dataset.commentDelete);
+        if (!window.confirm('删除后不可恢复，且会同步从新闻详情页移除，确定删除吗？')) return;
+        api.http.delete('/api/comment/' + encodeURIComponent(id)).then(function () {
+          comments = comments.filter(function (item) { return Number(item.id) !== id; });
+          renderComments();
+          toast('评论已删除');
+        }, function (error) {
+          toast(api.errorMessage(error, '删除评论失败'), 'error');
+        });
+      });
+
+      /* ---------- 我的投稿（真实接口 /api/news/mine） ---------- */
+      var statusTabMap = { draft: 'DRAFT', pending: 'PENDING', rejected: 'REJECTED', published: 'PUBLISHED' };
+
+      function updateSubmissionCounts() {
+        var counts = { all: submissions.length, DRAFT: 0, PENDING: 0, REJECTED: 0, PUBLISHED: 0 };
+        submissions.forEach(function (item) {
+          var st = String(item.status || '').toUpperCase();
+          if (counts[st] !== undefined) counts[st]++;
+        });
+        if ($('subCountAll')) $('subCountAll').textContent = String(counts.all);
+        if ($('subCountDraft')) $('subCountDraft').textContent = String(counts.DRAFT);
+        if ($('subCountPending')) $('subCountPending').textContent = String(counts.PENDING);
+        if ($('subCountRejected')) $('subCountRejected').textContent = String(counts.REJECTED);
+        if ($('subCountPublished')) $('subCountPublished').textContent = String(counts.PUBLISHED);
+        if ($('statSubmissions')) $('statSubmissions').textContent = String(counts.all);
+      }
+
+      function submissionCardHtml(item) {
+        var status = String(item.status || '').toUpperCase();
+        var meta = STATUS_MAP[status] || { text: status || '未知', cls: '' };
+        var categoryName = api.categoryName(categories, item.categoryId || 0) || '未分类';
+        var timeText = api.formatDateTime(item.submitTime || item.createTime) || '—';
+        var actions = '';
+        if (status === 'DRAFT' || status === 'REJECTED') {
+          actions = '<div class="sub-actions"><button class="btn-line" type="button" data-action="submit">提交审核</button></div>';
+        } else if (status === 'PUBLISHED') {
+          actions = '<div class="sub-actions"><a class="btn-line" href="detail.html?id=' + encodeURIComponent(item.newsId) + '" target="_blank" rel="noopener">查看前台</a></div>';
+        }
+        var rejectHtml = '';
+        if (status === 'REJECTED' && item.rejectReason) {
+          rejectHtml = '<div class="reject-note">驳回原因：' + esc(item.rejectReason) + '</div>';
+        }
+        return '<article class="submission" data-id="' + esc(item.newsId) + '" data-status="' + status.toLowerCase() + '">' +
+          '<div class="submission-top"><div>' +
+            '<h3 class="submission-title">' + esc(item.title || '无标题') + '</h3>' +
+            '<div class="submission-meta"><span>' + esc(categoryName) + '</span><span>' + esc(timeText) + '</span></div>' +
+          '</div><span class="status ' + meta.cls + '">' + esc(meta.text) + '</span></div>' +
+          rejectHtml + actions +
+        '</article>';
+      }
+
+      function renderSubmissions() {
+        var listEl = $('submissionList');
+        var emptyEl = $('submissionsEmpty');
+        updateSubmissionCounts();
+        if (!canPublish) {
+          listEl.innerHTML = '';
+          emptyEl.classList.add('is-visible');
+          emptyEl.querySelector('.empty-title').textContent = '普通用户不直接投稿';
+          emptyEl.querySelector('.empty-desc').textContent = '仅内容编辑或管理员可投稿并查看我的投稿。';
+          var gotoBtn = emptyEl.querySelector('[data-goto-submit]');
+          if (gotoBtn) gotoBtn.style.display = 'none';
+          return;
+        }
+        var filter = submissionState.status;
+        var list = submissions.filter(function (item) {
+          if (filter === 'all') return true;
+          return String(item.status || '').toUpperCase() === statusTabMap[filter];
+        });
+        listEl.innerHTML = list.map(submissionCardHtml).join('');
+        emptyEl.classList.toggle('is-visible', list.length === 0);
+        if (list.length === 0) {
+          emptyEl.querySelector('.empty-title').textContent = '这个状态下还没有稿件';
+          emptyEl.querySelector('.empty-desc').textContent = '写一篇校园新闻，把你的观察分享给更多人。';
+        }
+      }
+
+      function loadMySubmissions() {
+        if (!canPublish) {
+          submissions = [];
+          renderSubmissions();
+          return;
+        }
+        api.http.get('/api/news/mine', { params: { page: 1, size: 50 } }).then(function (response) {
+          var data = (response.data && response.data.data) || {};
+          submissions = data.list || [];
+          renderSubmissions();
+        }, function (error) {
+          submissions = [];
+          renderSubmissions();
+          toast(api.errorMessage(error, '我的投稿加载失败'), 'error');
+        });
+      }
+
+      $('submissionTabs').addEventListener('click', function (event) {
+        var tab = event.target.closest('[data-status]');
+        if (!tab) return;
+        submissionState.status = tab.dataset.status;
+        $('submissionTabs').querySelectorAll('.sub-tab').forEach(function (item) {
+          item.classList.toggle('is-active', item === tab);
+        });
+        renderSubmissions();
+      });
+
+      $('submissionList').addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-action="submit"]');
+        if (!btn) return;
+        var card = btn.closest('.submission');
+        if (!card) return;
+        var id = card.dataset.id;
+        btn.disabled = true;
+        api.http.post('/api/news/submit/' + encodeURIComponent(id)).then(function () {
+          toast('已提交审核');
+          loadMySubmissions();
+        }, function (error) {
+          btn.disabled = false;
+          toast(api.errorMessage(error, '提交审核失败'), 'error');
+        });
+      });
+
+      /* ---------- 我要投稿（真实接口 /api/news/add + /api/news/submit/{id}） ---------- */
+      var titleInput = $('newsTitle');
+      var summaryInput = $('newsSummary');
+      var categorySelect = $('newsCategory');
+      var editor = $('newsContent');
+      var rejectBanner = $('rejectBanner');
+      var lastSaved = $('lastSaved');
+
+      function refreshCounters() {
+        if ($('titleCount')) $('titleCount').textContent = String(titleInput.value.length);
+        if ($('summaryCount')) $('summaryCount').textContent = String(summaryInput.value.length);
+      }
+
+      function resetSubmitForm() {
+        if ($('submitForm')) $('submitForm').reset();
+        if (editor) editor.innerHTML = '';
+        if (rejectBanner) rejectBanner.classList.remove('is-visible');
+        if (lastSaved) lastSaved.textContent = '上次保存：—';
+        refreshCounters();
+      }
+
+      titleInput.addEventListener('input', refreshCounters);
+      summaryInput.addEventListener('input', refreshCounters);
+      document.querySelectorAll('[data-goto-submit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!canPublish) return;
+          resetSubmitForm();
+          setTab('submit', { scroll: true });
+        });
+      });
+      if ($('newSubmissionBtn')) {
+        $('newSubmissionBtn').addEventListener('click', function () {
+          resetSubmitForm();
+          setTab('submit', { scroll: true });
+        });
+      }
+
+      document.querySelectorAll('.editor-toolbar [data-cmd]').forEach(function (btn) {
+        btn.addEventListener('mousedown', function (event) { event.preventDefault(); });
+        btn.addEventListener('click', function () {
+          if (!editor) return;
+          editor.focus();
+          var cmd = btn.dataset.cmd;
+          if (cmd === 'createLink') {
+            var url = window.prompt('请输入链接地址', 'https://');
+            if (url) document.execCommand('createLink', false, url);
+          } else if (cmd === 'formatBlock') {
+            document.execCommand('formatBlock', false, btn.dataset.value || 'p');
+          } else {
+            document.execCommand(cmd, false, null);
+          }
+        });
+      });
+
+      function collectSubmission() {
+        var title = titleInput.value.trim();
+        var slug = categorySelect.value;
+        var summary = summaryInput.value.trim();
+        var content = (editor.innerHTML || '').trim();
+        var text = (editor.textContent || '').trim();
+        if (!title) { toast('请填写新闻标题', 'error'); titleInput.focus(); return null; }
+        if (title.length > 100) { toast('标题不能超过 100 个字', 'error'); titleInput.focus(); return null; }
+        if (!slug) { toast('请选择所属栏目', 'error'); categorySelect.focus(); return null; }
+        var categoryId = api.categoryIdBySlug(categories, slug);
+        if (!categoryId) { toast('栏目数据尚未加载完成，请稍后重试', 'error'); return null; }
+        if (!text) { toast('请填写正文内容', 'error'); editor.focus(); return null; }
+        if (summary.length > 255) { toast('摘要不能超过 255 个字', 'error'); summaryInput.focus(); return null; }
+        return {
+          title: title,
+          summary: summary || null,
+          content: content,
+          coverUrl: null,
+          categoryId: categoryId,
+          author: displayName
+        };
+      }
+
+      function setSubmitBusy(busy) {
+        submitting = busy;
+        ['saveDraft', 'submitReview'].forEach(function (id) {
+          var btn = $(id);
+          if (btn) btn.disabled = busy;
+        });
+      }
+
+      if ($('submitForm')) {
+        $('submitForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          $('submitReview').click();
+        });
+      }
+
+      if ($('saveDraft')) {
+        $('saveDraft').addEventListener('click', function () {
+          if (submitting) return;
+          if (!canPublish) { toast('仅内容编辑或管理员可投稿', 'error'); return; }
+          var payload = collectSubmission();
+          if (!payload) return;
+          setSubmitBusy(true);
+          api.http.post('/api/news/add', payload).then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            toast('草稿已保存（编号 ' + data.newsId + '）');
+            if (lastSaved) lastSaved.textContent = '上次保存：' + nowTime();
+            resetSubmitForm();
+            loadMySubmissions();
+            setTab('submissions', { scroll: true });
+          }, function (error) {
+            toast(api.errorMessage(error, '草稿保存失败'), 'error');
+          }).then(function () {
+            setSubmitBusy(false);
+          });
+        });
+      }
+
+      if ($('submitReview')) {
+        $('submitReview').addEventListener('click', function () {
+          if (submitting) return;
+          if (!canPublish) { toast('仅内容编辑或管理员可投稿', 'error'); return; }
+          var payload = collectSubmission();
+          if (!payload) return;
+          setSubmitBusy(true);
+          api.http.post('/api/news/add', payload).then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            return api.http.post('/api/news/submit/' + encodeURIComponent(data.newsId)).then(function () {
+              toast('已提交审核（编号 ' + data.newsId + '）');
+              resetSubmitForm();
+              loadMySubmissions();
+              setTab('submissions', { scroll: true });
+            });
+          }).catch(function (error) {
+            toast(api.errorMessage(error, '提交审核失败'), 'error');
+          }).then(function () {
+            setSubmitBusy(false);
+          });
+        });
+      }
+
+      if ($('searchForm')) {
+        $('searchForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          var word = $('searchInput').value.trim();
+          if (!word) { toast('请输入搜索词', 'error'); $('searchInput').focus(); return; }
+          location.href = 'index.html?kw=' + encodeURIComponent(word);
+        });
+      }
+
+      refreshCounters();
+      renderComments();
+      renderSubmissions();
+
+      api.loadCategories().then(function (list) {
+        categories = list || [];
+        renderSubmissions();
+        renderComments();
+        loadMyComments();
+        loadMySubmissions();
+      }, function () {
+        categories = [];
+        renderSubmissions();
+        renderComments();
+        loadMyComments();
+        loadMySubmissions();
+      });
+    })();
+
+  </script>
+</body>
+</html>

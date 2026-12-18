@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后台登录 · 福软头条管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page" data-public="true">
+  <main class="login-card" aria-labelledby="loginTitle">
+    <div class="login-brand">
+      <span class="admin-brand-mark">福</span>
+      <span class="login-brand-text">
+        <strong id="loginTitle">福软头条</strong>
+        <span>内容管理后台 · 账号登录</span>
+      </span>
+    </div>
+    <p class="login-desc">管理员、内容编辑、审核员均可登录后台，登录后按角色进入对应页面。普通用户无后台访问权限。</p>
+
+    <div class="login-error" data-login-error role="alert" hidden></div>
+    <div class="login-success" data-login-success role="status" hidden></div>
+
+    <form data-login-form novalidate>
+      <label class="admin-field">
+        <span>账号</span>
+        <input class="admin-input" type="text" name="username" autocomplete="username"
+               placeholder="请输入账号" maxlength="50" required>
+      </label>
+      <label class="admin-field">
+        <span>密码</span>
+        <input class="admin-input" type="password" name="password" autocomplete="current-password"
+               placeholder="请输入密码" maxlength="64" required>
+      </label>
+      <button class="admin-btn admin-btn-primary login-submit" type="submit" data-login-submit>登录</button>
+    </form>
+
+    <p class="login-alt">还没有账号？<a href="register.html">注册后台账号</a></p>
+
+    <a class="login-back" href="../client/index.html">返回福软头条前台</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

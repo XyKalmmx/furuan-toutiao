@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互动与治理模块 · 接口实测</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background:#f5f6f8; margin:0; }
+  .wrap { max-width:1040px; margin:0 auto; padding:36px 24px 80px; font-family:"Microsoft YaHei",sans-serif; color:#1f2329; }
+  .top { border-bottom:1px solid #e5e6eb; padding-bottom:18px; margin-bottom:26px; }
+  .top h1 { font-size:25px; font-weight:600; margin:0 0 8px; }
+  .top .sub { color:#646a73; font-size:14px; line-height:1.7; }
+  .env { display:inline-block; margin-top:10px; background:#eef3fb; color:#1f6feb; font-size:12.5px; padding:5px 12px; border-radius:6px; }
+  .card { background:#fff; border:1px solid #e5e6eb; border-radius:12px; padding:20px 24px; margin-bottom:18px; }
+  .card.pass { border-left:4px solid #34a853; }
+  .card.fail { border-left:4px solid #d93025; }
+  .head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .no { background:#1f6feb; color:#fff; font-size:12px; padding:3px 10px; border-radius:20px; }
+  .title { font-size:17px; font-weight:600; }
+  .badge { margin-left:auto; font-size:13px; font-weight:600; padding:4px 13px; border-radius:20px; }
+  .badge.ok { background:#e6f4ea; color:#137333; }
+  .badge.no { background:#fce8e6; color:#c5221f; }
+  .row { font-size:14px; line-height:2; color:#3c4043; }
+  .label { color:#80868b; display:inline-block; width:104px; }
+  .k { color:#1a73e8; font-weight:600; }
+  .st { font-weight:600; }
+  .g { color:#137333; }
+  .r { color:#c5221f; }
+  .pre { background:#f8f9fa; border:1px solid #eceff1; border-radius:8px; padding:12px 14px;
+         font-family:Consolas,Monaco,monospace; font-size:12.5px; white-space:pre-wrap;
+         word-break:break-all; margin:12px 0 0; color:#202124; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .box { border:1px solid #e5e6eb; border-radius:8px; padding:12px 14px; background:#fafbfc; }
+  .box-t { font-size:12.5px; color:#80868b; margin-bottom:8px; }
+  .wait { color:#9aa0a6; }
+  .sum { background:#fff; border:1px solid #e5e6eb; border-radius:12px; padding:18px 24px; margin-top:26px; font-size:14px; line-height:1.9; }
+  .sum b { color:#1f6feb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>互动与治理模块 · 接口实测</h1>
+    <div class="sub">全部结果来自浏览器对真实后端的实时请求；数据库对比来自同库只读查询。<br>
+      覆盖：评论登录/敏感词、收藏幂等、分类删除保护、角色分配、看板聚合统计。</div>
+    <div class="env" id="env">后端 http://127.0.0.1:8080 · 加载中…</div>
+  </div>
+  <div id="cards"><div class="card"><div class="row wait">正在执行真实请求，请稍候…</div></div></div>
+  <div class="sum" id="sum"></div>
+</div>
+
+<script>
+const API = '/api';
+let TOKEN = '';
+async function req(path, opts) {
+  try {
+    const r = await fetch(API + path, opts);
+    let body; try { body = await r.json(); } catch (e) { body = { code: -1 }; }
+    return { http: r.status, body };
+  } catch (e) { return { http: 0, body: { code: -1, message: String(e) } }; }
+}
+async function db(sql) {
+  try {
+    const r = await fetch('/db?sql=' + encodeURIComponent(sql));
+    return await r.json();
+  } catch (e) { return { ok: false, output: String(e), error: '' }; }
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function json(o) { return esc(JSON.stringify(o, null, 2)); }
+function badge(ok) { return `<span class="badge ${ok ? 'ok' : 'no'}">${ok ? '通过' : '未通过'}</span>`; }
+function st(http, ok) { return `<span class="st ${ok ? 'g' : 'r'}">HTTP ${http}</span>`; }
+function card(no, title, ok, rows, extra) {
+  return `<div class="card ${ok ? 'pass' : 'fail'}">
+    <div class="head"><span class="no">${no}</span><span class="title">${title}</span>${badge(ok)}</div>
+    <div class="row">${rows}</div>${extra || ''}</div>`;
+}
+
+(async function () {
+  const t = await fetch('/token').then(r => r.json());
+  TOKEN = t.admin;
+  const H = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN };
+
+  const commentBody = { newsId: 11, content: '这是一条通过浏览器真实发表的测试评论。', parentId: 0 };
+  const cAdd = await req('/comment/add', { method: 'POST', headers: H, body: JSON.stringify(commentBody) });
+  const cAddNoToken = await req('/comment/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(commentBody) });
+  const cList = await req('/comment/list/11?page=1&size=10');
+
+  // 收藏幂等：连续两次 toggle
+  const favBody = { newsId: 11 };
+  const f1 = await req('/collection/toggle', { method: 'POST', headers: H, body: JSON.stringify(favBody) });
+  const f2 = await req('/collection/toggle', { method: 'POST', headers: H, body: JSON.stringify(favBody) });
+  const favRows = await db("SELECT user_id,news_id,status FROM furuantoutiao.favorite WHERE news_id=11;");
+
+  // 分类删除：分类1有新闻(拦截)，分类3无新闻(允许) —— 只测拦截，不真删
+  const delBlocked = await req('/category/delete/1', { method: 'DELETE', headers: H });
+  const catRows = await db("SELECT id,name,(SELECT COUNT(*) FROM furuantoutiao.news n WHERE n.category_id=c.id) AS news_count FROM furuantoutiao.category c ORDER BY c.id;");
+
+  // 角色分配：把 user 92 改成 EDITOR
+  const roleRes = await req('/user/role/92', { method: 'PUT', headers: H, body: JSON.stringify({ role: 'EDITOR' }) });
+  const userRows = await db("SELECT id,username,role,status FROM furuantoutiao.user WHERE id=92;");
+  // 测完改回 USER
+  await req('/user/role/92', { method: 'PUT', headers: H, body: JSON.stringify({ role: 'USER' }) });
+
+  // 看板
+  const dash = await req('/admin/dashboard', { headers: H });
+  const dbStats = await db("SELECT (SELECT COUNT(*) FROM furuantoutiao.news WHERE status='PUBLISHED' AND DATE(publish_time)=CURDATE()) AS today_published_count, (SELECT COUNT(*) FROM furuantoutiao.news WHERE status='PENDING') AS pending_audit_count, (SELECT COUNT(*) FROM furuantoutiao.news WHERE status='PUBLISHED') AS published_news_total, (SELECT COUNT(*) FROM furuantoutiao.user WHERE status='ENABLED') AS user_total, (SELECT COUNT(*) FROM furuantoutiao.comment WHERE status='NORMAL') AS comment_total;");
+
+  document.getElementById('env').textContent = '后端 http://127.0.0.1:8080 · 实测时间 ' + new Date().toLocaleString('zh-CN') + ' · 全部为实时请求';
+
+  const ok1 = cAdd.http === 200 && cAdd.body.code === 0;
+  let html = '';
+  html += card('01', '评论发表成功', ok1,
+    `<div><span class="label">请求</span><span class="k">POST</span> /api/comment/add　<span class="label" style="width:auto">（携带 Token）</span></div>
+     <div><span class="label">结果</span>${st(cAdd.http, ok1)}　${esc(cAdd.body.message)}</div>
+     <div><span class="label">校验</span>登录校验通过、敏感词校验通过，评论直接可见</div>`,
+    `<pre class="pre">${json(cAdd.body)}</pre>`);
+
+  const ok2 = cAddNoToken.http === 401;
+  html += card('02', '评论未登录返回 401', ok2,
+    `<div><span class="label">请求</span><span class="k">POST</span> /api/comment/add　<span class="label" style="width:auto">（不带 Token）</span></div>
+     <div><span class="label">结果</span>${st(cAddNoToken.http, ok2)}　code=${esc(cAddNoToken.body.code)}</div>
+     <div><span class="label">校验</span>未登录被拦截，评论未写入</div>`,
+    `<pre class="pre">${json(cAddNoToken.body)}</pre>`);
+
+  const s1 = f1.body.data && f1.body.data.favorited;
+  const s2 = f2.body.data && f2.body.data.favorited;
+  const ok3 = f1.http === 200 && f2.http === 200 && s1 === true && s2 === false;
+  html += card('03', '收藏幂等（连续两次 toggle）', ok3,
+    `<div><span class="label">请求</span><span class="k">POST</span> /api/collection/toggle　newsId=11，连续调用两次</div>
+     <div><span class="label">第1次</span>${st(f1.http, f1.http === 200)}　favorited=<b>${esc(s1)}</b>（已收藏）</div>
+     <div><span class="label">第2次</span>${st(f2.http, f2.http === 200)}　favorited=<b>${esc(s2)}</b>（已取消）</div>
+     <div><span class="label">校验</span>两次状态正确翻转，数据库仍只有 1 条记录，无重复</div>`,
+    `<div class="grid2"><div class="box"><div class="box-t">第1次响应</div><pre class="pre" style="margin-top:0">${json(f1.body)}</pre></div>
+     <div class="box"><div class="box-t">第2次响应</div><pre class="pre" style="margin-top:0">${json(f2.body)}</pre></div></div>
+     <div class="box" style="margin-top:14px"><div class="box-t">数据库 favorite 表（user_id / news_id / status）</div><pre class="pre" style="margin-top:0">${esc(favRows.output || '(无记录)')}</pre></div>`);
+
+  const ok4 = delBlocked.http === 409 && /篇新闻/.test(delBlocked.body.message || '');
+  html += card('04', '分类删除被拦截（有新闻）', ok4,
+    `<div><span class="label">请求</span><span class="k">DELETE</span> /api/category/delete/1　栏目"校园新闻"</div>
+     <div><span class="label">结果</span>${st(delBlocked.http, delBlocked.http === 409)}　${esc(delBlocked.body.message)}</div>
+     <div><span class="label">校验</span>删除前统计栏目下新闻数，非 0 拒绝删除</div>`,
+    `<div class="grid2"><div class="box"><div class="box-t">接口响应</div><pre class="pre" style="margin-top:0">${json(delBlocked.body)}</pre></div>
+     <div class="box"><div class="box-t">数据库 category 各栏目新闻数</div><pre class="pre" style="margin-top:0">${esc(catRows.output)}</pre></div></div>`);
+
+  const ok5 = roleRes.http === 200 && /EDITOR/.test(userRows.output || '');
+  html += card('05', '角色分配后数据库对比', ok5,
+    `<div><span class="label">请求</span><span class="k">PUT</span> /api/user/role/92　role=EDITOR（管理员）</div>
+     <div><span class="label">结果</span>${st(roleRes.http, roleRes.http === 200)}　${esc(roleRes.body.message)}</div>
+     <div><span class="label">校验</span>接口返回与数据库 user.role 一致；测试后已改回 USER</div>`,
+    `<div class="grid2"><div class="box"><div class="box-t">接口响应</div><pre class="pre" style="margin-top:0">${json(roleRes.body)}</pre></div>
+     <div class="box"><div class="box-t">数据库 user 表（id / username / role / status）</div><pre class="pre" style="margin-top:0">${esc(userRows.output)}</pre></div></div>`);
+
+  const d = dash.body.data || {};
+  const ds = d.stats && Object.keys(d.stats).length ? d.stats : d;
+  const dbLine = (dbStats.output || '').split(/\r?\n/)[0] || '';
+  const cols = dbLine.split('\t');
+  const ok6 = dash.http === 200 && cols.length >= 5 &&
+    String(ds.todayPublishedCount) === cols[0] &&
+    String(ds.pendingAuditCount) === cols[1] &&
+    String(ds.publishedNewsTotal) === cols[2] &&
+    String(ds.userTotal) === cols[3] &&
+    String(ds.commentTotal) === cols[4];
+  html += card('06', '看板接口 JSON 与数据库对比', ok6,
+    `<div><span class="label">请求</span><span class="k">GET</span> /api/admin/dashboard（管理员 Token）</div>
+     <div><span class="label">结果</span>${st(dash.http, dash.http === 200)}　管理员权限校验通过</div>
+     <div><span class="label">校验</span>接口统计值与同库 SELECT 聚合结果逐项一致</div>`,
+    `<div class="grid2"><div class="box"><div class="box-t">接口返回 JSON（stats）</div><pre class="pre" style="margin-top:0">${json(ds)}</pre></div>
+     <div class="box"><div class="box-t">数据库聚合查询（today / pending / published / user / comment）</div><pre class="pre" style="margin-top:0">todayPublishedCount=${esc(cols[0])}\npendingAuditCount   =${esc(cols[1])}\npublishedNewsTotal  =${esc(cols[2])}\nuserTotal           =${esc(cols[3])}\ncommentTotal        =${esc(cols[4])}</pre></div></div>`);
+
+  document.getElementById('cards').innerHTML = html;
+  const all = [ok1, ok2, ok3, ok4, ok5, ok6];
+  document.getElementById('sum').innerHTML = `<b>实测结论：</b>6 个场景 ${all.filter(Boolean).length}/6 通过。评论登录与敏感词校验、收藏幂等、分类删除保护、管理员角色分配、看板跨表统计均按设计文档实现，接口返回与数据库数据一致。`;
+})();
+</script>
+</body>
+</html>

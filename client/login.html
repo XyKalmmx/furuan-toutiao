@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 福软头条</title>
+  <meta name="description" content="登录福软头条，参与评论互动、投稿校园新闻。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="福软头条首页">
+        <span class="brand-mark" aria-hidden="true">福</span>
+        <span class="brand-text">
+          <span class="site-name">福软头条</span>
+          <span class="site-sub">Fuzhou Software Vocational College</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="栏目导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="index.html?cat=campus">校园动态</a>
+        <a class="nav-link" href="index.html?cat=notice">通知公告</a>
+        <a class="nav-link" href="index.html?cat=research">教学科研</a>
+        <a class="nav-link" href="index.html?cat=activity">学生活动</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6"></path>
+          </svg>
+          返回首页
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-visual" aria-label="福软头条介绍">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20university%20campus%20at%20dusk%2C%20modern%20teaching%20building%2C%20students%20walking%20on%20a%20tree-lined%20avenue%2C%20warm%20cinematic%20light%2C%20photorealistic&image_size=portrait_16_9" alt="福州软件职业技术学院校园" width="800" height="450">
+
+      <div class="visual-brand">
+        <span class="brand-mark" aria-hidden="true">福</span>
+        <span class="brand-text">
+          <span class="site-name">福软头条</span>
+          <span class="site-sub">Campus News Portal</span>
+        </span>
+      </div>
+
+      <div class="visual-content">
+        <p class="visual-eyebrow">Fuzhou Software Vocational College</p>
+        <p class="visual-title">在这里，<br>读懂福软每一天。</p>
+        <p class="visual-desc">从校园动态到教学科研，从社团活动到招生就业。登录后参与评论互动、投递校园稿件，与我们一起记录真实的福软故事。</p>
+        <div class="visual-points">
+          <div class="visual-point">
+            <strong>6</strong>
+            <span>校园栏目</span>
+          </div>
+          <div class="visual-point">
+            <strong>48</strong>
+            <span>学生社团</span>
+          </div>
+          <div class="visual-point">
+            <strong>3.2w</strong>
+            <span>月度阅读</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="visual-foot">福州软件职业技术学院 · 党委宣传部主办</p>
+    </section>
+
+    <section class="auth-main" aria-label="账号登录与注册">
+      <div class="auth-card">
+        <div class="auth-head">
+          <h1 class="auth-title" id="authTitle">欢迎回来</h1>
+          <p class="auth-sub" id="authSub">登录后参与评论、回复与校园投稿</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+          <button class="auth-tab is-active" id="loginTab" type="button" role="tab" aria-selected="true" data-mode="login">登录</button>
+          <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" data-mode="register">注册</button>
+        </div>
+
+        <!-- 登录 -->
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-alert" id="loginAlert" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17h.01"></path>
+            </svg>
+            <span id="loginAlertText"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="loginAccount">账号</label>
+            <input class="input" id="loginAccount" name="account" type="text" placeholder="请输入账号或学号" autocomplete="username">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="loginPassword">密码</label>
+            <div class="input-wrap">
+              <input class="input" id="loginPassword" name="password" type="password" placeholder="请输入登录密码" autocomplete="current-password">
+              <button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-label="显示密码">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path>
+                  <circle cx="12" cy="12" r="2.8"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="loginCaptcha">验证码</label>
+            <div class="captcha-row">
+              <input class="input" id="loginCaptcha" name="captcha" type="text" maxlength="4" placeholder="输入 4 位验证码" autocomplete="off">
+              <canvas class="captcha-canvas" id="loginCaptchaCanvas" width="236" height="92" title="点击刷新验证码"></canvas>
+            </div>
+            <div class="captcha-tip">
+              <span>看不清？点击图片或右侧按钮换一张</span>
+              <button type="button" id="loginRefreshCaptcha">换一张</button>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox">
+              <input id="rememberAccount" type="checkbox">
+              记住账号
+            </label>
+            <button class="text-link" id="forgotBtn" type="button">忘记密码？</button>
+          </div>
+
+          <button class="btn btn-primary btn-block auth-submit" id="loginSubmit" type="submit">登 录</button>
+        </form>
+
+        <p class="auth-switch" id="loginSwitch">还没有账号？<button type="button" data-mode="register">立即注册</button></p>
+
+        <!-- 注册 -->
+        <form class="auth-form" id="registerForm" hidden novalidate>
+          <div class="auth-grid">
+            <div class="field">
+              <label class="field-label" for="regAccount">账号<span class="req">*</span></label>
+              <input class="input" id="regAccount" type="text" placeholder="4–20 位字母或数字" autocomplete="username" aria-describedby="regAccountError">
+              <span class="field-error" id="regAccountError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="regNickname">昵称<span class="req">*</span></label>
+              <input class="input" id="regNickname" type="text" maxlength="20" placeholder="展示在评论区" aria-describedby="regNicknameError">
+              <span class="field-error" id="regNicknameError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="regPassword">密码<span class="req">*</span></label>
+              <div class="input-wrap">
+                <input class="input" id="regPassword" type="password" placeholder="至少 8 位，含字母和数字" autocomplete="new-password" aria-describedby="regPasswordError">
+                <button class="password-toggle" type="button" data-password-toggle="regPassword" aria-label="显示密码">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path>
+                    <circle cx="12" cy="12" r="2.8"></circle>
+                  </svg>
+                </button>
+              </div>
+              <span class="field-error" id="regPasswordError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="regConfirm">确认密码<span class="req">*</span></label>
+              <input class="input" id="regConfirm" type="password" placeholder="再次输入密码" autocomplete="new-password" aria-describedby="regConfirmError">
+              <span class="field-error" id="regConfirmError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="regContact">手机 / 邮箱<span class="req">*</span></label>
+            <input class="input" id="regContact" type="text" placeholder="用于找回密码，如 13800008888 或 name@qq.com" aria-describedby="regContactError">
+            <span class="field-error" id="regContactError" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="regCaptcha">验证码</label>
+            <div class="captcha-row">
+              <input class="input" id="regCaptcha" type="text" maxlength="4" placeholder="输入 4 位验证码" autocomplete="off" aria-describedby="regCaptchaError">
+              <canvas class="captcha-canvas" id="regCaptchaCanvas" width="236" height="92" title="点击刷新验证码"></canvas>
+            </div>
+            <div class="captcha-tip">
+              <span>看不清？点击图片或右侧按钮换一张</span>
+              <button type="button" id="regRefreshCaptcha">换一张</button>
+            </div>
+            <span class="field-error" id="regCaptchaError" role="alert"></span>
+          </div>
+
+          <label class="checkbox">
+            <input id="agreePrivacy" type="checkbox">
+            <span>我已阅读并同意 <button class="btn-line" id="privacyBtn" type="button">《用户服务与隐私说明》</button></span>
+          </label>
+          <span class="field-error" id="agreeError" role="alert"></span>
+
+          <button class="btn btn-primary btn-block auth-submit" id="registerSubmit" type="submit">创建账号</button>
+        </form>
+
+        <p class="auth-switch" id="registerSwitch" hidden>已有账号？<button type="button" data-mode="login">去登录</button></p>
+
+        <div class="demo-card" id="demoCard">
+          <strong>登录说明</strong>：账号与密码由后端服务校验，请使用已注册账号登录；没有账号可点击上方“注册”创建。<br>
+          图形验证码仅作界面展示，提交时后端只校验账号与密码。
+        </div>
+
+        <p class="auth-foot">
+          <a href="index.html">返回首页</a> · 登录即表示同意平台服务条款 · 福软融媒体中心
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 福州软件职业技术学院 · 党委宣传部主办<span class="footer-sep">|</span>闽ICP备12005417号-1</p>
+        <p>福软融媒体中心维护<span class="footer-sep">|</span>投稿邮箱：news@fzrj.edu.cn</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <div class="modal" id="infoModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="infoTitle">提示</h3>
+        <button class="modal-close" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="infoBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-primary btn-sm" type="button" data-close>我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(location.search);
+      var redirect = normalizeRedirect(params.get('redirect'));
+      var mode = params.get('mode') === 'register' ? 'register' : 'login';
+
+      var loginTab = document.getElementById('loginTab');
+      var registerTab = document.getElementById('registerTab');
+      var loginForm = document.getElementById('loginForm');
+      var registerForm = document.getElementById('registerForm');
+      var loginSwitch = document.getElementById('loginSwitch');
+      var registerSwitch = document.getElementById('registerSwitch');
+      var demoCard = document.getElementById('demoCard');
+      var authTitle = document.getElementById('authTitle');
+      var authSub = document.getElementById('authSub');
+      var loginAlert = document.getElementById('loginAlert');
+      var loginAlertText = document.getElementById('loginAlertText');
+      var toastRoot = document.getElementById('toastRoot');
+      var infoModal = document.getElementById('infoModal');
+      var infoTitle = document.getElementById('infoTitle');
+      var infoBody = document.getElementById('infoBody');
+
+      function normalizeRedirect(raw) {
+        if (!raw) return 'index.html';
+        var target = raw.trim();
+        if (!/^[A-Za-z0-9_\-./?=&%#]+$/.test(target)) return 'index.html';
+        if (target.indexOf('//') === 0 || target.indexOf('\\') > -1 || target.indexOf('..') > -1) return 'index.html';
+        if (/login\.html/i.test(target) || /register\.html/i.test(target)) return 'index.html';
+        return target;
+      }
+
+      function safeReplace(url) {
+        try {
+          history.replaceState(null, '', url);
+        } catch (e) {
+          /* 本地 file:// 预览时浏览器可能禁用 History API，忽略即可 */
+        }
+      }
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function toast(message, type) {
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type === 'error' ? 'is-error' : 'is-success');
+        var icon = type === 'error'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17h.01"></path></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>';
+        el.innerHTML = icon + '<span>' + esc(message) + '</span>';
+        toastRoot.appendChild(el);
+        setTimeout(function () {
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.remove(); }, 220);
+        }, 2800);
+      }
+
+      function openInfo(title, html) {
+        infoTitle.textContent = title;
+        infoBody.innerHTML = html;
+        infoModal.classList.add('is-open');
+        infoModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeInfo() {
+        infoModal.classList.remove('is-open');
+        infoModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+      }
+
+      infoModal.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', closeInfo);
+      });
+      infoModal.addEventListener('click', function (event) {
+        if (event.target === infoModal) closeInfo();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && infoModal.classList.contains('is-open')) closeInfo();
+      });
+
+      function setMode(next) {
+        mode = next === 'register' ? 'register' : 'login';
+        var isRegister = mode === 'register';
+
+        loginTab.classList.toggle('is-active', !isRegister);
+        loginTab.setAttribute('aria-selected', String(!isRegister));
+        registerTab.classList.toggle('is-active', isRegister);
+        registerTab.setAttribute('aria-selected', String(isRegister));
+
+        loginForm.hidden = isRegister;
+        registerForm.hidden = !isRegister;
+        loginSwitch.hidden = isRegister;
+        registerSwitch.hidden = !isRegister;
+        demoCard.hidden = isRegister;
+
+        authTitle.textContent = isRegister ? '创建账号' : '欢迎回来';
+        authSub.textContent = isRegister ? '注册成为福软头条用户，分享你的校园故事' : '登录后参与评论、回复与校园投稿';
+        document.title = (isRegister ? '注册' : '登录') + ' · 福软头条';
+
+        var url = new URL(window.location.href);
+        if (isRegister) url.searchParams.set('mode', 'register');
+        else url.searchParams.delete('mode');
+        safeReplace(url.pathname.split('/').pop() + url.search);
+
+        if (isRegister) drawCaptcha(document.getElementById('regCaptchaCanvas'));
+      }
+
+      document.querySelectorAll('[data-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.dataset.mode);
+          if (btn.dataset.mode === 'register') {
+            document.getElementById('regAccount').focus();
+          } else {
+            document.getElementById('loginAccount').focus();
+          }
+        });
+      });
+
+      /* 图形验证码 */
+      var captchaChars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+      function randomCode(length) {
+        var code = '';
+        for (var i = 0; i < length; i++) {
+          code += captchaChars.charAt(Math.floor(Math.random() * captchaChars.length));
+        }
+        return code;
+      }
+
+      function drawCaptcha(canvas) {
+        if (!canvas) return;
+        var code = randomCode(4);
+        canvas.dataset.code = code;
+
+        var ctx = canvas.getContext('2d');
+        var w = 118;
+        var h = 46;
+        ctx.setTransform(2, 0, 0, 2, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#f7f5f1';
+        ctx.fillRect(0, 0, w, h);
+
+        var colors = ['#c0192e', '#2b3a55', '#8a6423', '#1f6b55'];
+        for (var i = 0; i < 5; i++) {
+          ctx.strokeStyle = 'rgba(120, 110, 100, ' + (0.12 + Math.random() * 0.16) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(Math.random() * w, Math.random() * h);
+          ctx.lineTo(Math.random() * w, Math.random() * h);
+          ctx.stroke();
+        }
+
+        for (var j = 0; j < 26; j++) {
+          ctx.fillStyle = 'rgba(150, 140, 125, ' + (0.16 + Math.random() * 0.2) + ')';
+          ctx.beginPath();
+          ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.4 + 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        code.split('').forEach(function (char, index) {
+          ctx.save();
+          ctx.translate(18 + index * 24, 30);
+          ctx.rotate((Math.random() - 0.5) * 0.34);
+          ctx.font = 'bold 23px Georgia, "Times New Roman", serif';
+          ctx.fillStyle = colors[index % colors.length];
+          ctx.textAlign = 'center';
+          ctx.fillText(char, 0, 0);
+          ctx.restore();
+        });
+
+        ctx.strokeStyle = 'rgba(192, 25, 46, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(4, 32);
+        ctx.quadraticCurveTo(58, 9, 114, 27);
+        ctx.stroke();
+      }
+
+      var loginCanvas = document.getElementById('loginCaptchaCanvas');
+      var regCanvas = document.getElementById('regCaptchaCanvas');
+      drawCaptcha(loginCanvas);
+      drawCaptcha(regCanvas);
+      loginCanvas.addEventListener('click', function () { drawCaptcha(loginCanvas); });
+      regCanvas.addEventListener('click', function () { drawCaptcha(regCanvas); });
+      document.getElementById('loginRefreshCaptcha').addEventListener('click', function () { drawCaptcha(loginCanvas); });
+      document.getElementById('regRefreshCaptcha').addEventListener('click', function () { drawCaptcha(regCanvas); });
+
+      /* 密码显示切换 */
+      document.querySelectorAll('[data-password-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var input = document.getElementById(btn.dataset.passwordToggle);
+          var show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+        });
+      });
+
+      function showLoginAlert(message) {
+        loginAlertText.textContent = message;
+        loginAlert.classList.add('is-visible');
+      }
+
+      function hideLoginAlert() {
+        loginAlert.classList.remove('is-visible');
+        loginAlertText.textContent = '';
+      }
+
+      /* 登录：POST /api/user/login  { username, password } */
+      var loginSubmit = document.getElementById('loginSubmit');
+      var loginAccount = document.getElementById('loginAccount');
+      var loginPassword = document.getElementById('loginPassword');
+      var rememberAccount = document.getElementById('rememberAccount');
+
+      var remembered = localStorage.getItem('ft_remember_account');
+      if (remembered) {
+        loginAccount.value = remembered;
+        rememberAccount.checked = true;
+      }
+
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hideLoginAlert();
+
+        var account = loginAccount.value.trim();
+        var password = loginPassword.value;
+
+        if (!account) {
+          showLoginAlert('请输入账号。');
+          loginAccount.focus();
+          return;
+        }
+        if (!password) {
+          showLoginAlert('请输入密码。');
+          loginPassword.focus();
+          return;
+        }
+
+        loginSubmit.disabled = true;
+        loginSubmit.textContent = '登录中…';
+
+        // 后端登录接口只接收 username / password，图形验证码仅保留展示、不参与校验
+        window.FT.api.http.post('/api/user/login', { username: account, password: password })
+          .then(function (response) {
+            var data = response.data && response.data.data;
+            if (!data || !data.token) {
+              throw { response: { data: { message: '登录返回数据异常，请稍后再试' } } };
+            }
+
+            // 登录成功：ft_token 保存 Token 原文，ft_user 保存用户信息 JSON
+            window.FT.api.saveSession(data);
+
+            if (rememberAccount.checked) localStorage.setItem('ft_remember_account', account);
+            else localStorage.removeItem('ft_remember_account');
+
+            var user = window.FT.api.getCurrentUser() || {};
+            toast('欢迎回来，' + (user.nickname || account));
+
+            setTimeout(function () {
+              location.href = redirect;
+            }, 600);
+          })
+          .catch(function (error) {
+            // 401 时后端 message 即“用户名或密码错误”，网络异常显示“服务暂不可用”
+            showLoginAlert(window.FT.api.errorMessage(error, '用户名或密码错误'));
+            loginSubmit.disabled = false;
+            loginSubmit.textContent = '登 录';
+            loginPassword.value = '';
+            loginPassword.focus();
+          });
+      });
+
+      /* 注册 */
+      var registerSubmit = document.getElementById('registerSubmit');
+      var regAccount = document.getElementById('regAccount');
+      var regNickname = document.getElementById('regNickname');
+      var regPassword = document.getElementById('regPassword');
+      var regConfirm = document.getElementById('regConfirm');
+      var regContact = document.getElementById('regContact');
+      var regCaptcha = document.getElementById('regCaptcha');
+      var agreePrivacy = document.getElementById('agreePrivacy');
+
+      function clearFieldError(input, errorId) {
+        var field = input.closest('.field');
+        if (field) field.classList.remove('has-error');
+        if (input) input.removeAttribute('aria-invalid');
+        var el = document.getElementById(errorId);
+        if (el) el.textContent = '';
+      }
+
+      function setFieldError(input, errorId, message) {
+        var field = input.closest('.field');
+        if (field) field.classList.add('has-error');
+        if (input) input.setAttribute('aria-invalid', 'true');
+        var el = document.getElementById(errorId);
+        if (el) el.textContent = message;
+      }
+
+      [regAccount, regNickname, regPassword, regConfirm, regContact, regCaptcha].forEach(function (input) {
+        input.addEventListener('input', function () {
+          var map = {
+            regAccount: 'regAccountError',
+            regNickname: 'regNicknameError',
+            regPassword: 'regPasswordError',
+            regConfirm: 'regConfirmError',
+            regContact: 'regContactError',
+            regCaptcha: 'regCaptchaError'
+          };
+          clearFieldError(input, map[input.id]);
+        });
+      });
+      agreePrivacy.addEventListener('change', function () {
+        document.getElementById('agreeError').textContent = '';
+      });
+
+      registerForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var valid = true;
+        var firstError = null;
+
+        function fail(input, errorId, message) {
+          setFieldError(input, errorId, message);
+          if (!firstError) firstError = input;
+          valid = false;
+        }
+
+        var account = regAccount.value.trim();
+        var nickname = regNickname.value.trim();
+        var password = regPassword.value;
+        var confirm = regConfirm.value;
+        var contact = regContact.value.trim();
+
+        if (!/^[A-Za-z0-9_]{4,20}$/.test(account)) {
+          fail(regAccount, 'regAccountError', '账号需为 4–20 位字母、数字或下划线');
+        }
+        if (!nickname || nickname.length > 20) {
+          fail(regNickname, 'regNicknameError', '请填写 1–20 个字符的昵称');
+        }
+        if (!/^(?=.*[A-Za-z])(?=.*\d)\S{8,20}$/.test(password)) {
+          fail(regPassword, 'regPasswordError', '密码需为 8–20 位，且同时包含字母和数字');
+        }
+        if (confirm !== password) {
+          fail(regConfirm, 'regConfirmError', '两次输入的密码不一致');
+        }
+        // 手机号或邮箱二选一，按格式决定提交到 phone 还是 email 字段
+        var isPhone = /^1[3-9]\d{9}$/.test(contact);
+        var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        if (!isPhone && !isEmail) {
+          fail(regContact, 'regContactError', '请输入有效的手机号或邮箱');
+        }
+        if (!agreePrivacy.checked) {
+          document.getElementById('agreeError').textContent = '请先阅读并同意用户服务与隐私说明';
+          if (!firstError) firstError = agreePrivacy;
+          valid = false;
+        }
+
+        if (!valid) {
+          if (firstError) firstError.focus();
+          return;
+        }
+
+        registerSubmit.disabled = true;
+        registerSubmit.textContent = '创建中…';
+        document.getElementById('agreeError').textContent = '';
+
+        // 注册：POST /api/user/register  { username, password, nickname, phone/email, agreePrivacy }
+        var payload = {
+          username: account,
+          password: password,
+          nickname: nickname,
+          agreePrivacy: true
+        };
+        if (isPhone) payload.phone = contact;
+        else payload.email = contact;
+
+        window.FT.api.http.post('/api/user/register', payload)
+          .then(function () {
+            toast('注册成功，请登录');
+            registerForm.reset();
+            drawCaptcha(regCanvas);
+
+            setTimeout(function () {
+              setMode('login');
+              loginAccount.value = account;
+              loginAccount.focus();
+              registerSubmit.disabled = false;
+              registerSubmit.textContent = '创建账号';
+            }, 900);
+          })
+          .catch(function (error) {
+            var message = window.FT.api.errorMessage(error, '注册失败，请稍后再试');
+            // 用户名重复定位到账号输入框，其余错误统一提示
+            if (error.response && error.response.status === 409) {
+              setFieldError(regAccount, 'regAccountError', message);
+              regAccount.focus();
+            } else {
+              document.getElementById('agreeError').textContent = message;
+            }
+            registerSubmit.disabled = false;
+            registerSubmit.textContent = '创建账号';
+          });
+      });
+
+      /* 后端暂未提供自助找回密码接口，改为明确引导联系管理员 */
+      document.getElementById('forgotBtn').addEventListener('click', function () {
+        openInfo('找回密码',
+          '<p>当前版本暂未开放自助找回密码。请携带有效证件联系学院融媒体中心管理员重置密码。</p>');
+      });
+
+      document.getElementById('privacyBtn').addEventListener('click', function () {
+        openInfo('用户服务与隐私说明',
+          '<p>福软头条仅收集为完成账号注册与互动所必需的信息，包括账号、昵称及联系方式。</p>' +
+          '<p class="modal-note">联系方式仅用于账号找回与必要的站务通知，不会用于商业推广。评论内容经发布后将公开展示，请勿填写个人敏感信息。</p>');
+      });
+
+      setMode(mode);
+    })();
+  </script>
+</body>
+</html>

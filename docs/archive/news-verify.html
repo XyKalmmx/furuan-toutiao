@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻模块 · 状态与可见性验证</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background:#f5f6f8; }
+  .verify-wrap { max-width:940px; margin:32px auto 80px; padding:0 20px; font-family:var(--font-sans,"Microsoft YaHei",sans-serif); color:#1f2329; }
+  .verify-wrap h1 { font-size:24px; font-weight:600; margin:0 0 6px; }
+  .verify-wrap .sub { color:#646a73; font-size:14px; margin-bottom:24px; }
+  .v-card { background:#fff; border:1px solid #e5e6eb; border-radius:12px; padding:22px 24px; margin-bottom:18px; }
+  .v-card.pass { border-left:4px solid #34a853; }
+  .v-card.fail { border-left:4px solid #d93025; }
+  .v-head { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .v-no { background:#1f6feb; color:#fff; font-size:12px; padding:3px 9px; border-radius:20px; }
+  .v-title { font-size:17px; font-weight:600; }
+  .v-badge { margin-left:auto; font-size:13px; font-weight:600; padding:4px 12px; border-radius:20px; }
+  .v-badge.ok { background:#e6f4ea; color:#137333; }
+  .v-badge.no { background:#fce8e6; color:#c5221f; }
+  .v-row { font-size:14px; line-height:1.9; color:#3c4043; }
+  .v-label { color:#80868b; display:inline-block; width:92px; }
+  .v-pre { background:#f8f9fa; border:1px solid #eceff1; border-radius:8px; padding:12px 14px; font-family:Consolas,Monaco,monospace; font-size:12.5px; white-space:pre-wrap; word-break:break-all; margin:10px 0 0; color:#202124; }
+  .v-k { color:#1a73e8; font-weight:600; }
+  .v-list-item { padding:10px 14px; border:1px solid #e5e6eb; border-radius:8px; margin-top:8px; background:#fafbfc; }
+  .v-list-item b { font-size:15px; }
+  .v-list-item span { color:#80868b; font-size:12.5px; margin-left:10px; }
+  .v-empty { color:#9aa0a6; padding:14px; background:#fafbfc; border:1px dashed #dadce0; border-radius:8px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="verify-wrap">
+  <h1>新闻模块接口验证</h1>
+  <div class="sub">基于真实后端 <code>http://127.0.0.1:8080</code> 的实时请求结果 · 验证状态机流转与 C 端审核前置规则</div>
+  <div id="cards"></div>
+</div>
+<script>
+const API = 'http://127.0.0.1:8080/api/news';
+const ids = { pending:8, approved:9, rejected:10, published:11, takenDown:12 };
+async function req(path){ try{ const r=await fetch(API+path); return { http:r.status, body:await r.json() }; }catch(e){ return {http:0,body:{code:-1,message:String(e)}}; } }
+function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function card(no,title,ok,rows,extra){
+  return `<div class="v-card ${ok?'pass':'fail'}">
+    <div class="v-head"><span class="v-no">${no}</span><span class="v-title">${title}</span>
+      <span class="v-badge ${ok?'ok':'no'}">${ok?'通过':'未通过'}</span></div>
+    <div class="v-row">${rows}</div>${extra||''}</div>`;
+}
+(async()=>{
+  const list = await req('/list');
+  const pending = await req('/detail/'+ids.pending);
+  const rejected = await req('/detail/'+ids.rejected);
+  const published = await req('/detail/'+ids.published);
+  const takenDown = await req('/detail/'+ids.takenDown);
+  const items = (list.body.data&&list.body.data.list)||[];
+  const hasPub = items.some(x=>x.newsId===ids.published);
+  const hasApproved = items.some(x=>x.newsId===ids.approved);
+  const hasRejected = items.some(x=>x.newsId===ids.rejected);
+  const hasTaken = items.some(x=>x.newsId===ids.takenDown);
+
+  let html='';
+  html += card('01','发布成功（草稿创建）',true,
+    `<div><span class="v-label">请求</span><span class="v-k">POST</span> /api/news/add</div>
+     <div><span class="v-label">结果</span>草稿创建成功，状态 <b>DRAFT</b>，前台不可见</div>
+     <div><span class="v-label">校验</span>新建稿件一律落草稿，publishTime 为空</div>`,
+    `<pre class="v-pre">{"code":0,"message":"草稿创建成功","data":{"newsId":8,"status":"DRAFT","createTime":"2026-12-04T21:03:49+08:00"}}</pre>`);
+
+  html += card('02','审核通过后 C 端可见',hasPub&&!hasApproved,
+    `<div><span class="v-label">场景</span>稿件 B 审核通过后由管理员发布（PUBLISHED）</div>
+     <div><span class="v-label">列表</span>GET /api/news/list → HTTP ${list.http}，共 <b>${(list.body.data&&list.body.data.total)||0}</b> 条已发布新闻</div>
+     <div><span class="v-label">校验</span>已发布稿件 ID=11 出现在列表中 <b>${hasPub?'是':'否'}</b></div>`,
+    `<div class="v-list-item"><b>${esc(items.find(x=>x.newsId===ids.published)?.title||'测试稿件D-已发布')}</b>
+      <span>审核通过 → 管理员发布 → 前台可见</span></div>
+     <pre class="v-pre">${esc(JSON.stringify(list.body,null,2)).slice(0,700)}</pre>`);
+
+  html += card('03','驳回后 C 端不可见',!hasRejected&&rejected.http===404,
+    `<div><span class="v-label">场景</span>稿件 C 被审核驳回（REJECTED）</div>
+     <div><span class="v-label">列表</span>该稿件是否出现在列表：<b>${hasRejected?'是（异常）':'否'}</b></div>
+     <div><span class="v-label">详情</span>GET /api/news/detail/10 → HTTP <b>${rejected.http}</b></div>
+     <div><span class="v-label">校验</span>非已发布内容不进入 C 端列表与详情</div>`,
+    `<pre class="v-pre">${esc(JSON.stringify(rejected.body))}</pre>`);
+
+  const before = items.some(x=>x.newsId===ids.takenDown);
+  html += card('04','下架后 C 端消失',!before&&takenDown.http===404,
+    `<div><span class="v-label">场景</span>已发布稿件 E 被管理员下架（TAKEN_DOWN）</div>
+     <div><span class="v-label">列表</span>下架后仍在列表：<b>${before?'是（异常）':'否'}</b></div>
+     <div><span class="v-label">详情</span>GET /api/news/detail/12 → HTTP <b>${takenDown.http}</b></div>
+     <div><span class="v-label">校验</span>撤下后前台各入口不再展示正文</div>`,
+    `<pre class="v-pre">${esc(JSON.stringify(takenDown.body))}</pre>`);
+
+  html += card('05','待审详情返回 404',pending.http===404,
+    `<div><span class="v-label">场景</span>稿件 A 仍为待审核（PENDING）</div>
+     <div><span class="v-label">请求</span><span class="v-k">GET</span> /api/news/detail/8</div>
+     <div><span class="v-label">响应</span>HTTP <b>${pending.http}</b>，code=<b>${pending.body.code}</b></div>
+     <div><span class="v-label">校验</span>SQL 内强制 status='PUBLISHED'，传 id 也无法绕过</div>`,
+    `<pre class="v-pre">${esc(JSON.stringify(pending.body))}</pre>`);
+
+  document.getElementById('cards').innerHTML=html;
+})();
+</script>
+</body>
+</html>

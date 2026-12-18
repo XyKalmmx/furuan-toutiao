@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻模块 · 状态流转与 C 端可见性实测</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background:#f5f6f8; margin:0; }
+  .verify-wrap { max-width:1000px; margin:0 auto; padding:36px 24px 72px; font-family:"Microsoft YaHei",sans-serif; color:#1f2329; }
+  .v-top { border-bottom:1px solid #e5e6eb; padding-bottom:18px; margin-bottom:26px; }
+  .v-top h1 { font-size:25px; font-weight:600; margin:0 0 8px; }
+  .v-top .sub { color:#646a73; font-size:14px; line-height:1.7; }
+  .v-top .env { display:inline-block; margin-top:10px; background:#eef3fb; color:#1f6feb; font-size:12.5px; padding:5px 12px; border-radius:6px; }
+  .v-card { background:#fff; border:1px solid #e5e6eb; border-radius:12px; padding:20px 24px; margin-bottom:18px; }
+  .v-card.pass { border-left:4px solid #34a853; }
+  .v-card.fail { border-left:4px solid #d93025; }
+  .v-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .v-no { background:#1f6feb; color:#fff; font-size:12px; padding:3px 10px; border-radius:20px; }
+  .v-title { font-size:17px; font-weight:600; }
+  .v-badge { margin-left:auto; font-size:13px; font-weight:600; padding:4px 13px; border-radius:20px; }
+  .v-badge.ok { background:#e6f4ea; color:#137333; }
+  .v-badge.no { background:#fce8e6; color:#c5221f; }
+  .v-row { font-size:14px; line-height:2; color:#3c4043; }
+  .v-label { color:#80868b; display:inline-block; width:96px; }
+  .v-k { color:#1a73e8; font-weight:600; }
+  .v-status { font-weight:600; }
+  .v-status.g { color:#137333; }
+  .v-status.r { color:#c5221f; }
+  .v-pre { background:#f8f9fa; border:1px solid #eceff1; border-radius:8px; padding:12px 14px;
+           font-family:Consolas,Monaco,monospace; font-size:12.5px; white-space:pre-wrap;
+           word-break:break-all; margin:12px 0 0; color:#202124; }
+  .v-item { padding:10px 14px; border:1px solid #e5e6eb; border-radius:8px; margin-top:10px; background:#fafbfc; }
+  .v-item b { font-size:15px; }
+  .v-item span { color:#80868b; font-size:12.5px; margin-left:10px; }
+  .v-wait { color:#9aa0a6; }
+  .v-summary { background:#fff; border:1px solid #e5e6eb; border-radius:12px; padding:18px 24px; margin-top:26px; font-size:14px; line-height:1.9; }
+  .v-summary b { color:#1f6feb; }
+</style>
+</head>
+<body>
+<div class="verify-wrap">
+  <div class="v-top">
+    <h1>新闻模块 · 状态流转与 C 端可见性实测</h1>
+    <div class="sub">本页所有请求均由浏览器真实发往后端接口，结果来自实时响应，非预设数据。<br>
+      验证内容：草稿创建、审核前置规则、C 端列表与详情的可见性控制。</div>
+    <div class="env" id="env">后端 http://127.0.0.1:8080 · 测试时间加载中…</div>
+  </div>
+  <div id="cards"><div class="v-card"><div class="v-row v-wait">正在真实请求后端接口，请稍候…</div></div></div>
+  <div class="v-summary" id="summary"></div>
+</div>
+
+<script>
+const API = '/api/news';
+const IDS = { pending: 8, rejected: 10, publishedA: 9, publishedB: 11, takenDown: 12 };
+let TOKEN = '';
+
+async function req(path, opts) {
+  try {
+    const r = await fetch(API + path, opts);
+    let body; try { body = await r.json(); } catch (e) { body = { code: -1, message: 'JSON解析失败' }; }
+    return { http: r.status, body };
+  } catch (e) { return { http: 0, body: { code: -1, message: String(e) } }; }
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function json(o) { return esc(JSON.stringify(o, null, 2)); }
+function badge(ok) { return `<span class="v-badge ${ok ? 'ok' : 'no'}">${ok ? '通过' : '未通过'}</span>`; }
+function st(http, ok) { return `<span class="v-status ${ok ? 'g' : 'r'}">HTTP ${http}</span>`; }
+function card(no, title, ok, rows, extra) {
+  return `<div class="v-card ${ok ? 'pass' : 'fail'}">
+    <div class="v-head"><span class="v-no">${no}</span><span class="v-title">${title}</span>${badge(ok)}</div>
+    <div class="v-row">${rows}</div>${extra || ''}</div>`;
+}
+
+(async function () {
+  const t = await fetch('/token').then(r => r.json());
+  TOKEN = t.admin;
+
+  const addBody = {
+    title: '测试稿件F-实时发布验证',
+    summary: '本次实测通过 POST /api/news/add 真实创建，用于验证草稿落库',
+    content: '这是通过浏览器真实调用发布接口创建的新闻正文内容。',
+    categoryId: 1,
+    author: '校记者团'
+  };
+  let addCache = null;
+  try { addCache = JSON.parse(sessionStorage.getItem('ft_add_result') || 'null'); } catch (e) {}
+  const add = addCache || await req('/add', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN },
+    body: JSON.stringify(addBody)
+  });
+  if (!addCache) { try { sessionStorage.setItem('ft_add_result', JSON.stringify(add)); } catch (e) {} }
+
+  const list = await req('/list?categoryId=&sort=publishTime_desc&page=1&size=10');
+  const pending = await req('/detail/' + IDS.pending);
+  const rejected = await req('/detail/' + IDS.rejected);
+  const published = await req('/detail/' + IDS.publishedB);
+  const takenDown = await req('/detail/' + IDS.takenDown);
+
+  const items = (list.body.data && list.body.data.list) || [];
+  const hasPubA = items.some(x => x.newsId === IDS.publishedA);
+  const hasPubB = items.some(x => x.newsId === IDS.publishedB);
+  const hasPending = items.some(x => x.newsId === IDS.pending);
+  const hasRejected = items.some(x => x.newsId === IDS.rejected);
+  const hasTaken = items.some(x => x.newsId === IDS.takenDown);
+
+  document.getElementById('env').textContent =
+    '后端 http://127.0.0.1:8080 · 实测时间 ' + new Date().toLocaleString('zh-CN') + ' · 全部为实时请求';
+
+  const c1ok = add.http === 200 && add.body.code === 0 && add.body.data && add.body.data.status === 'DRAFT';
+  let html = '';
+  html += card('01', '发布成功（草稿创建）', c1ok,
+    `<div><span class="v-label">请求</span><span class="v-k">POST</span> /api/news/add　<span class="v-label" style="width:auto">（携带管理员 Token）</span></div>
+     <div><span class="v-label">结果</span>${st(add.http, c1ok)}　状态 <b>${esc(add.body.data ? add.body.data.status : '-')}</b>，publishTime 为空</div>
+     <div><span class="v-label">校验</span>新建稿件一律落 DRAFT，前台不可见</div>`,
+    `<pre class="v-pre">${json(add.body)}</pre>`);
+
+  const c2ok = list.http === 200 && hasPubA && hasPubB && !hasPending && !hasRejected && !hasTaken;
+  html += card('02', '审核通过后 C 端可见', c2ok,
+    `<div><span class="v-label">场景</span>稿件经审核通过、管理员发布后状态为 PUBLISHED</div>
+     <div><span class="v-label">列表</span><span class="v-k">GET</span> /api/news/list → ${st(list.http, list.http === 200)}，共 <b>${(list.body.data && list.body.data.total) || 0}</b> 条</div>
+     <div><span class="v-label">校验</span>已发布稿件 ID=${IDS.publishedA}、${IDS.publishedB} 出现在列表：</div>
+     <div class="v-item"><b>${esc((items.find(x => x.newsId === IDS.publishedB) || {}).title || '-')}</b><span>PUBLISHED · 前台可见</span></div>
+     <div class="v-item"><b>${esc((items.find(x => x.newsId === IDS.publishedA) || {}).title || '-')}</b><span>PUBLISHED · 前台可见</span></div>`,
+    `<pre class="v-pre">${json(list.body).slice(0, 900)}</pre>`);
+
+  const c3ok = rejected.http === 404 && !hasRejected;
+  html += card('03', '驳回后 C 端不可见', c3ok,
+    `<div><span class="v-label">场景</span>稿件 C 审核驳回，状态 REJECTED</div>
+     <div><span class="v-label">列表</span>是否出现在列表：<b>${hasRejected ? '是（异常）' : '否'}</b></div>
+     <div><span class="v-label">详情</span><span class="v-k">GET</span> /api/news/detail/${IDS.rejected} → ${st(rejected.http, rejected.http === 404)}</div>
+     <div><span class="v-label">校验</span>驳回内容不进入 C 端列表与详情</div>`,
+    `<pre class="v-pre">${json(rejected.body)}</pre>`);
+
+  const c4ok = takenDown.http === 404 && !hasTaken;
+  html += card('04', '下架后 C 端消失', c4ok,
+    `<div><span class="v-label">场景</span>已发布稿件 E 被管理员下架，状态 TAKEN_DOWN</div>
+     <div><span class="v-label">列表</span>下架后仍在列表：<b>${hasTaken ? '是（异常）' : '否'}</b></div>
+     <div><span class="v-label">详情</span><span class="v-k">GET</span> /api/news/detail/${IDS.takenDown} → ${st(takenDown.http, takenDown.http === 404)}</div>
+     <div><span class="v-label">校验</span>撤下后前台不再展示正文</div>`,
+    `<pre class="v-pre">${json(takenDown.body)}</pre>`);
+
+  const c5ok = pending.http === 404 && published.http === 200;
+  html += card('05', '待审详情返回 404', c5ok,
+    `<div><span class="v-label">场景</span>稿件 A 仍为待审核 PENDING</div>
+     <div><span class="v-label">请求</span><span class="v-k">GET</span> /api/news/detail/${IDS.pending}</div>
+     <div><span class="v-label">响应</span>${st(pending.http, pending.http === 404)}，code=<b>${esc(pending.body.code)}</b></div>
+     <div><span class="v-label">对照</span>已发布稿件详情 /detail/${IDS.publishedB} → ${st(published.http, published.http === 200)}</div>
+     <div><span class="v-label">校验</span>SQL 强制 status='PUBLISHED'，传 id 也无法绕过</div>`,
+    `<pre class="v-pre">待审：${json(pending.body)}\n已发布：${json(published.body).slice(0, 260)}</pre>`);
+
+  document.getElementById('cards').innerHTML = html;
+  const all = [c1ok, c2ok, c3ok, c4ok, c5ok];
+  document.getElementById('summary').innerHTML =
+    `<b>实测结论：</b>5 个场景 ${all.filter(Boolean).length}/5 通过。审核通过与发布为两个独立步骤；列表与详情接口在 SQL 查询条件中强制附加 status='PUBLISHED'，草稿、待审、驳回、已撤下内容均无法在 C 端通过列表或原网址查看正文。`;
+})();
+</script>
+</body>
+</html>

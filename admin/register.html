@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册后台账号 · 福软头条管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page" data-public="true">
+  <main class="login-card" aria-labelledby="registerTitle">
+    <div class="login-brand">
+      <span class="admin-brand-mark">福</span>
+      <span class="login-brand-text">
+        <strong id="registerTitle">福软头条</strong>
+        <span>内容管理后台 · 账号注册</span>
+      </span>
+    </div>
+    <p class="login-desc">
+      本入口仅用于系统首次初始化，可在本机注册管理员、内容编辑、审核员账号。
+      系统已有管理员后，本入口自动关闭，新账号请由管理员在“系统管理 → 用户管理”中创建。
+    </p>
+
+    <div class="login-error" data-register-error role="alert" hidden></div>
+    <div class="login-success" data-register-success role="status" hidden></div>
+
+    <form data-register-form novalidate>
+      <label class="admin-field">
+        <span>管理员账号 <em>*</em></span>
+        <input class="admin-input" type="text" name="username" autocomplete="username"
+               placeholder="4–20 位字母、数字或下划线" maxlength="20" required>
+      </label>
+      <label class="admin-field">
+        <span>昵称</span>
+        <input class="admin-input" type="text" name="nickname"
+               placeholder="可留空，默认与账号相同" maxlength="50">
+      </label>
+      <label class="admin-field">
+        <span>账号类型 <em>*</em></span>
+        <select class="admin-select" name="role">
+          <option value="EDITOR">内容编辑（EDITOR）</option>
+          <option value="AUDITOR">审核员（AUDITOR）</option>
+          <option value="ADMIN">管理员（ADMIN）</option>
+        </select>
+      </label>
+      <label class="admin-field">
+        <span>密码 <em>*</em></span>
+        <input class="admin-input" type="password" name="password" autocomplete="new-password"
+               placeholder="8–20 位，需同时包含字母和数字" maxlength="20" required>
+      </label>
+      <label class="admin-field">
+        <span>确认密码 <em>*</em></span>
+        <input class="admin-input" type="password" name="confirmPassword" autocomplete="new-password"
+               placeholder="再次输入密码" maxlength="20" required>
+      </label>
+      <label class="admin-field" style="flex-direction:row;align-items:center;gap:8px;">
+        <input type="checkbox" name="agree">
+        <span style="font-weight:400;">我确认以上账号信息与角色无误</span>
+      </label>
+
+      <button class="admin-btn admin-btn-primary login-submit" type="submit" data-register-submit>注册账号</button>
+    </form>
+
+    <p class="login-alt">已有后台账号？<a href="login.html">返回登录</a></p>
+    <a class="login-back" href="../client/index.html">返回福软头条前台</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

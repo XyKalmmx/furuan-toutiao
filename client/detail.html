@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新闻详情 · 福软头条</title>
+  <meta name="description" content="福软头条新闻详情">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <a class="sr-only" href="#article">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="福软头条首页">
+        <span class="brand-mark" aria-hidden="true">福</span>
+        <span class="brand-text">
+          <span class="site-name">福软头条</span>
+          <span class="site-sub">Fuzhou Software Vocational College</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="栏目导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link is-active" href="index.html?cat=campus">校园动态</a>
+        <a class="nav-link" href="index.html?cat=notice">通知公告</a>
+        <a class="nav-link" href="index.html?cat=research">教学科研</a>
+        <a class="nav-link" href="index.html?cat=activity">学生活动</a>
+        <a class="nav-link" href="index.html?cat=career">招生就业</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-form" id="searchForm" action="index.html" method="get" role="search">
+          <input class="search-input" id="searchInput" type="search" name="kw" placeholder="搜索新闻、通知…" autocomplete="off" aria-label="搜索新闻">
+          <button class="search-btn" type="submit" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-links" id="authLinks">
+          <a class="link-ghost" href="login.html?mode=register">注册</a>
+          <a class="btn btn-primary" id="headerLogin" href="login.html?redirect=detail.html%3Fid%3D1001">登录</a>
+        </div>
+
+        <div class="user-menu" id="userMenu" hidden>
+          <button class="user-trigger" id="userTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="headerAvatar">阿</span>
+            <span class="user-name" id="headerName">阿泽</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="dropdown" id="userDropdown" role="menu">
+            <div class="dropdown-user">
+              <strong id="dropdownName">阿泽</strong>
+              <span id="dropdownAccount">user01 · 普通用户</span>
+            </div>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c.7-4 3.6-6 7.5-6s6.8 2 7.5 6"></path>
+              </svg>
+              个人中心
+            </a>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=comments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-6.2A8.5 8.5 0 1 1 21 12Z"></path>
+              </svg>
+              我的评论
+            </a>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=submissions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>
+              </svg>
+              我的投稿
+            </a>
+            <div class="dropdown-sep"></div>
+            <button class="dropdown-item" id="logoutBtn" type="button" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"></path>
+              </svg>
+              退出登录
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="article">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        <a href="index.html?cat=campus" id="breadcrumbCategory">校园动态</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        <span class="current" id="breadcrumbCurrent">新闻详情</span>
+      </nav>
+
+      <div class="article-layout">
+        <div class="article-main">
+          <article class="article-card">
+            <div class="article-kicker">
+              <span class="tag tag-brand" id="articleCategory">校园动态</span>
+              <span class="tag tag-gold" id="articlePinned">置顶</span>
+            </div>
+
+            <h1 class="article-title" id="articleTitle">加载中…</h1>
+
+            <p class="article-lead" id="articleLead" hidden></p>
+
+            <div class="article-meta">
+              <span class="author" id="metaAuthor">
+                <span class="avatar" aria-hidden="true" id="metaAuthorAvatar">校</span>
+                <span id="metaAuthorName">校记者团 林晓</span>
+              </span>
+              <span id="metaSourceItem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
+                来源：党委宣传部
+              </span>
+              <span id="metaTime">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                <span id="metaTimeText">2026-11-20 09:30</span>
+              </span>
+              <span id="metaViewItem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>
+                <b id="metaViewCount">—</b> 次阅读
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-6.2A8.5 8.5 0 1 1 21 12Z"></path></svg>
+                <b id="metaCommentCount">0</b> 条评论
+              </span>
+            </div>
+
+            <div class="toolbar">
+              <div class="font-tools" aria-label="正文字号">
+                <span class="font-label">字号</span>
+                <button class="font-btn" id="fontMinus" type="button" aria-label="缩小字号">A−</button>
+                <button class="font-btn" id="fontReset" type="button" aria-label="恢复默认字号">A</button>
+                <button class="font-btn" id="fontPlus" type="button" aria-label="放大字号">A+</button>
+                <span class="font-value" id="fontValue">标准</span>
+              </div>
+              <div class="tool-actions">
+                <button class="tool-btn" id="collectBtn" type="button" title="收藏本文">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 10.2l5.4-.8z"></path></svg>
+                  <span>收藏</span>
+                </button>
+                <button class="tool-btn" id="printBtn" type="button" title="打印本页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5V9h14v8h-2"></path><path d="M7 14h10v6H7z"></path></svg>
+                  <span>打印本页</span>
+                </button>
+                <button class="tool-btn" id="downloadBtn" type="button" title="下载附件">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"></path></svg>
+                  <span>下载附件</span>
+                </button>
+                <button class="tool-btn" id="pdfBtn" type="button" title="导出 PDF">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>
+                  <span>导出 PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="prose" id="prose">
+              <p class="muted">正文加载中…</p>
+            </div>
+          </article>
+
+          <section class="comments" id="commentsSection" aria-label="评论区">
+            <div class="comments-head">
+              <h2 class="comments-title">评论 <span class="count" id="commentCount">0</span></h2>
+              <span class="comments-sort">按时间倒序</span>
+            </div>
+
+            <div class="comment-login is-visible" id="commentLogin">
+              <p>登录后即可参与评论，和同学一起聊聊这篇新闻。</p>
+              <a class="btn btn-primary btn-sm" id="commentLoginBtn" href="login.html?redirect=detail.html">登录后参与评论</a>
+            </div>
+
+            <form class="comment-form" id="commentForm" hidden>
+              <span class="avatar" id="commentAvatar" aria-hidden="true">用</span>
+              <div class="comment-input-wrap">
+                <textarea class="comment-input" id="commentInput" placeholder="写下你的看法，友善交流…" aria-label="评论内容"></textarea>
+                <div class="comment-actions">
+                  <span class="comment-counter" id="commentCounter">0 / 500</span>
+                  <button class="btn btn-primary btn-sm" id="commentSubmit" type="submit">发表评论</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="comment-list" id="commentList"></div>
+
+            <div class="load-more-wrap">
+              <button class="load-more" id="loadMore" type="button">加载更多评论</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="article-aside" aria-label="文章辅助">
+          <div class="toc-card" id="tocCard">
+            <h2 class="toc-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h14"></path></svg>
+              本文目录
+            </h2>
+            <nav class="toc-list" id="tocList"></nav>
+          </div>
+
+          <div class="related-card">
+            <h2 class="toc-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v14H4z"></path><path d="m4 15 5-5 4 4 3-3 4 4"></path></svg>
+              相关推荐
+            </h2>
+            <div class="related-list" id="relatedList">
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">福</span>
+            <span class="brand-text">
+              <span class="site-name">福软头条</span>
+              <span class="site-sub">Fuzhou Software Vocational College</span>
+            </span>
+          </a>
+          <p class="footer-desc">福州软件职业技术学院官方新闻门户。聚焦校园动态、教学科研与师生故事，记录福软每一步成长。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">快速导航</h3>
+          <nav class="footer-links" aria-label="页脚导航">
+            <a href="index.html">首页</a>
+            <a href="index.html?cat=campus">校园动态</a>
+            <a href="index.html?cat=notice">通知公告</a>
+            <a href="index.html?cat=activity">学生活动</a>
+            <a href="index.html?cat=career">招生就业</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">服务与帮助</h3>
+          <nav class="footer-links" aria-label="服务导航">
+            <a href="profile.html?tab=submit">我要投稿</a>
+            <a href="profile.html?tab=info">个人中心</a>
+            <a href="login.html?redirect=detail.html%3Fid%3D1001">登录账号</a>
+            <a href="login.html?mode=register">注册账号</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 福州软件职业技术学院 · 党委宣传部主办<span class="footer-sep">|</span>闽ICP备12005417号-1</p>
+        <p>福软融媒体中心维护<span class="footer-sep">|</span>投稿邮箱：news@fzrj.edu.cn</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭图片预览">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption">点击图片、遮罩或按 ESC 关闭</p>
+  </div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirmTitle">确认操作</h3>
+        <button class="modal-close" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="confirmBody">确定要继续吗？</div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" type="button" data-close>取消</button>
+        <button class="btn btn-primary btn-sm" type="button" id="confirmOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var $ = function (id) { return document.getElementById(id); };
+      var toastRoot = $('toastRoot');
+      var api = window.FT.api;
+      var user = api.getCurrentUser();
+
+      var query = new URLSearchParams(location.search);
+      var newsId = Number(query.get('id')) || 0;
+      var categories = [];
+      var article = null;
+      var commentState = { page: 1, pageSize: 10, total: 0, loading: false };
+
+      var currentUrl = location.pathname.split('/').pop() + location.search;
+      var loginHref = api.loginUrl();
+      $('headerLogin').href = loginHref;
+      $('commentLoginBtn').href = loginHref;
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function toast(message, type) {
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type === 'error' ? 'is-error' : 'is-success');
+        var icon = type === 'error'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17h.01"></path></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>';
+        el.innerHTML = icon + '<span>' + esc(message) + '</span>';
+        toastRoot.appendChild(el);
+        setTimeout(function () {
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.remove(); }, 220);
+        }, 2600);
+      }
+
+      /* 确认弹窗 */
+      var confirmModal = $('confirmModal');
+      var pendingAction = null;
+
+      function openConfirm(title, body, action) {
+        $('confirmTitle').textContent = title;
+        $('confirmBody').textContent = body;
+        pendingAction = action;
+        confirmModal.classList.add('is-open');
+        confirmModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+        $('confirmOk').focus();
+      }
+
+      function closeConfirm() {
+        confirmModal.classList.remove('is-open');
+        confirmModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+        pendingAction = null;
+      }
+
+      $('confirmOk').addEventListener('click', function () {
+        var action = pendingAction;
+        closeConfirm();
+        if (action) action();
+      });
+      confirmModal.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', closeConfirm);
+      });
+      confirmModal.addEventListener('click', function (event) {
+        if (event.target === confirmModal) closeConfirm();
+      });
+
+      /* 登录态 */
+      function initAuth() {
+        var authLinks = $('authLinks');
+        var userMenu = $('userMenu');
+        var trigger = $('userTrigger');
+        var dropdown = $('userDropdown');
+
+        if (!user) {
+          authLinks.hidden = false;
+          userMenu.hidden = true;
+          return;
+        }
+
+        authLinks.hidden = true;
+        userMenu.hidden = false;
+        var name = user.nickname || user.account || '同学';
+        var initial = name.charAt(0);
+        $('headerName').textContent = name;
+        $('headerAvatar').textContent = initial;
+        $('dropdownName').textContent = name;
+        $('dropdownAccount').textContent = (user.account || '') + ' · ' + (user.roleText || '普通用户');
+        $('commentAvatar').textContent = initial;
+
+        function toggle(open) {
+          var willOpen = typeof open === 'boolean' ? open : !dropdown.classList.contains('is-open');
+          dropdown.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
+        }
+
+        trigger.addEventListener('click', function (event) {
+          event.stopPropagation();
+          toggle();
+        });
+        dropdown.addEventListener('click', function (event) { event.stopPropagation(); });
+        document.addEventListener('click', function () { toggle(false); });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') toggle(false);
+        });
+
+        $('logoutBtn').addEventListener('click', function () {
+          toggle(false);
+          openConfirm('退出登录', '退出后需要重新登录才能发表评论和回复，确定继续吗？', function () {
+            localStorage.removeItem('ft_token');
+            localStorage.removeItem('ft_user');
+            toast('已退出登录');
+            setTimeout(function () { location.reload(); }, 500);
+          });
+        });
+      }
+
+      /* 字号 */
+      var prose = $('prose');
+      var fontValue = $('fontValue');
+      var fontMinus = $('fontMinus');
+      var fontPlus = $('fontPlus');
+      var fontReset = $('fontReset');
+      var fontSize = parseInt(localStorage.getItem('ft_font_size') || '18', 10);
+      if (isNaN(fontSize)) fontSize = 18;
+      fontSize = Math.min(22, Math.max(16, fontSize));
+
+      function fontLabel(size) {
+        if (size <= 16) return '偏小';
+        if (size >= 22) return '偏大';
+        return '标准';
+      }
+
+      function applyFont(size, notify) {
+        fontSize = Math.min(22, Math.max(16, size));
+        prose.style.setProperty('--article-font', fontSize + 'px');
+        fontValue.textContent = fontLabel(fontSize);
+        fontMinus.disabled = fontSize <= 16;
+        fontPlus.disabled = fontSize >= 22;
+        fontReset.classList.toggle('is-active', fontSize === 18);
+        localStorage.setItem('ft_font_size', String(fontSize));
+        if (notify) toast('字号 ' + fontLabel(fontSize));
+      }
+
+      applyFont(fontSize, false);
+      fontMinus.addEventListener('click', function () { applyFont(fontSize - 2, true); });
+      fontPlus.addEventListener('click', function () { applyFont(fontSize + 2, true); });
+      fontReset.addEventListener('click', function () { applyFont(18, true); });
+
+      /* 打印 / 附件 / 导出 PDF */
+      $('printBtn').addEventListener('click', function () { window.print(); });
+      $('pdfBtn').addEventListener('click', function () {
+        toast('在打印窗口选择「另存为 PDF」即可导出');
+        setTimeout(function () { window.print(); }, 320);
+      });
+      // 详情接口不返回附件信息，隐藏静态附件卡并给出明确提示
+      var attachmentCard = $('attachmentCard');
+      if (attachmentCard) attachmentCard.hidden = true;
+      $('downloadBtn').addEventListener('click', function () {
+        toast('本文暂无附件下载', 'error');
+      });
+
+      /* 图片放大 */
+      var lightbox = $('lightbox');
+      var lightboxImg = $('lightboxImg');
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+      }
+
+      // 正文渲染后重新绑定图片放大（后端正文图片没有 data-zoom）
+      function bindProseImages() {
+        prose.querySelectorAll('img').forEach(function (img) {
+          if (img.dataset.zoomBound === '1') return;
+          img.dataset.zoomBound = '1';
+          img.addEventListener('click', function () {
+            openLightbox(img.src, img.alt);
+          });
+        });
+      }
+
+      lightbox.addEventListener('click', closeLightbox);
+      $('lightboxClose').addEventListener('click', function (event) {
+        event.stopPropagation();
+        closeLightbox();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeLightbox();
+      });
+
+      /* 目录：按后端正文里的 h2 动态生成，并跟随滚动高亮 */
+      var headings = [];
+      var tocLinks = [];
+      var tocCard = $('tocCard');
+      var tocList = $('tocList');
+      var progress = $('readingProgress');
+
+      function refreshToc() {
+        headings = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+        headings.forEach(function (heading, index) {
+          if (!heading.id) heading.id = 'section-' + (index + 1);
+        });
+
+        if (!headings.length) {
+          tocCard.hidden = true;
+          tocLinks = [];
+          tocList.innerHTML = '';
+          return;
+        }
+
+        tocCard.hidden = false;
+        tocList.innerHTML = headings.map(function (heading, index) {
+          return '<a class="toc-link' + (index === 0 ? ' is-active' : '') + '" href="#' + esc(heading.id) + '">' +
+            esc(heading.textContent.trim()) + '</a>';
+        }).join('');
+
+        tocLinks = Array.prototype.slice.call(tocList.querySelectorAll('.toc-link'));
+        tocLinks.forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            event.preventDefault();
+            var target = document.querySelector(link.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+        onScroll();
+      }
+
+      function onScroll() {
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        progress.style.width = Math.min(100, Math.max(0, ratio)) + '%';
+
+        if (!headings.length) return;
+        var current = headings[0];
+        headings.forEach(function (heading) {
+          if (heading.getBoundingClientRect().top <= 150) current = heading;
+        });
+        tocLinks.forEach(function (link) {
+          link.classList.toggle('is-active', current && link.getAttribute('href') === '#' + current.id);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* 评论：GET /api/comment/list/{newsId}?page=&pageSize= */
+      var commentForm = $('commentForm');
+      var commentLogin = $('commentLogin');
+      var commentInput = $('commentInput');
+      var commentCounter = $('commentCounter');
+      var commentList = $('commentList');
+      var loadMoreBtn = $('loadMore');
+      var countEls = [$('commentCount'), $('metaCommentCount')];
+
+      function setTotal(total) {
+        commentState.total = Math.max(0, Number(total) || 0);
+        countEls.forEach(function (el) { el.textContent = String(commentState.total); });
+      }
+
+      if (user && api.getToken()) {
+        commentForm.hidden = false;
+        commentLogin.classList.remove('is-visible');
+      }
+
+      commentInput.addEventListener('input', function () {
+        var length = commentInput.value.length;
+        commentCounter.textContent = length + ' / 500';
+        commentCounter.classList.toggle('is-over', length > 500);
+      });
+
+      // 单条评论（含后端返回的一级回复）渲染
+      function commentHtml(item) {
+        var nickname = api.text(item.nickname, '匿名用户');
+        var own = user && String(user.userId) === String(item.userId);
+        var replies = item.replies || [];
+        var replyHtml = replies.map(function (reply) {
+          var replyName = api.text(reply.nickname, '匿名用户');
+          return '<div class="reply">' +
+            '<span class="avatar" aria-hidden="true">' + esc(replyName.charAt(0)) + '</span>' +
+            '<div class="reply-body"><div class="comment-head">' +
+              '<span class="comment-name">' + esc(replyName) + '</span>' +
+              '<span class="comment-time">' + esc(api.formatDateTime(reply.createTime)) + '</span>' +
+            '</div><p class="reply-text">' + esc(api.text(reply.content, '')) + '</p></div>' +
+          '</div>';
+        }).join('');
+
+        return '<article class="comment" data-comment-id="' + esc(item.commentId) + '">' +
+          '<span class="avatar" aria-hidden="true">' + esc(nickname.charAt(0)) + '</span>' +
+          '<div class="comment-main">' +
+            '<div class="comment-head">' +
+              '<span class="comment-name">' + esc(nickname) + '</span>' +
+              (own ? '<span class="comment-own">本人</span>' : '') +
+              '<span class="comment-time">' + esc(api.formatDateTime(item.createTime)) + '</span>' +
+            '</div>' +
+            '<p class="comment-text">' + esc(api.text(item.content, '')) + '</p>' +
+            '<div class="comment-bar">' +
+              '<button type="button" data-reply="' + esc(item.commentId) + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h9a7 7 0 0 1 7 7"></path></svg>回复' +
+              '</button>' +
+            '</div>' +
+            (replyHtml ? '<div class="reply-list">' + replyHtml + '</div>' : '') +
+            '<form class="reply-form" data-reply-form="' + esc(item.commentId) + '">' +
+              '<input class="input" type="text" placeholder="回复 ' + esc(nickname) + '…" aria-label="回复内容">' +
+              '<button class="btn btn-primary btn-sm" type="submit">回复</button>' +
+            '</form>' +
+          '</div>' +
+        '</article>';
+      }
+
+      // reset=true 重新加载第一页；false 继续加载下一页
+      function loadComments(reset) {
+        if (!newsId || commentState.loading) return;
+        if (reset) {
+          commentState.page = 1;
+          commentState.loaded = 0;
+          commentList.innerHTML = '<p class="muted" style="padding:24px 0;">评论加载中…</p>';
+        }
+        commentState.loading = true;
+        loadMoreBtn.disabled = true;
+
+        api.http.get('/api/comment/list/' + encodeURIComponent(newsId), {
+          params: { page: commentState.page, pageSize: commentState.pageSize }
+        }).then(function (response) {
+          var data = (response.data && response.data.data) || {};
+          var list = data.list || [];
+
+          if (reset) {
+            commentList.innerHTML = '';
+            setTotal(data.total || 0);
+          }
+          if (reset && !list.length) {
+            commentList.innerHTML = '<p class="muted" style="padding:24px 0;">还没有评论，来抢沙发吧。</p>';
+          } else {
+            commentList.insertAdjacentHTML('beforeend', list.map(commentHtml).join(''));
+          }
+
+          commentState.loaded += list.length;
+          commentState.page = Number(data.page || commentState.page) + 1;
+
+          if (commentState.loaded >= commentState.total) {
+            loadMoreBtn.hidden = commentState.total === 0;
+            loadMoreBtn.textContent = '没有更多评论了';
+            loadMoreBtn.disabled = true;
+          } else {
+            loadMoreBtn.hidden = false;
+            loadMoreBtn.disabled = false;
+            loadMoreBtn.textContent = '加载更多评论';
+          }
+        }, function (error) {
+          commentList.innerHTML = '<p class="muted" style="padding:24px 0;">' + esc(api.errorMessage(error)) + '</p>';
+          loadMoreBtn.hidden = true;
+        }).then(function () {
+          commentState.loading = false;
+        });
+      }
+
+      // 发表评论：POST /api/comment/add  { newsId, content, parentId: 0 }
+      commentForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!api.requireLogin()) return;
+
+        var text = commentInput.value.trim();
+        if (!text) {
+          toast('评论内容不能为空', 'error');
+          commentInput.focus();
+          return;
+        }
+        if (text.length > 500) {
+          toast('评论不能超过 500 字', 'error');
+          commentInput.focus();
+          return;
+        }
+
+        var button = $('commentSubmit');
+        button.disabled = true;
+        button.textContent = '发送中…';
+
+        api.http.post('/api/comment/add', { newsId: newsId, content: text, parentId: 0 })
+          .then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            commentInput.value = '';
+            commentCounter.textContent = '0 / 500';
+            commentCounter.classList.remove('is-over');
+            if (data.visibleCommentCount !== undefined) setTotal(data.visibleCommentCount);
+            toast('评论已发出', 'success');
+            // 提交成功后刷新评论列表
+            loadComments(true);
+          }, function (error) {
+            toast(api.errorMessage(error), 'error');
+          })
+          .then(function () {
+            button.disabled = false;
+            button.textContent = '发表评论';
+          });
+      });
+
+      // 点击“回复”展开回复输入框
+      commentList.addEventListener('click', function (event) {
+        var replyBtn = event.target.closest('[data-reply]');
+        if (!replyBtn) return;
+        if (!api.requireLogin()) return;
+        var commentEl = replyBtn.closest('.comment');
+        var form = commentEl ? commentEl.querySelector('.reply-form') : null;
+        if (!form) return;
+        form.classList.toggle('is-open');
+        if (form.classList.contains('is-open')) form.querySelector('input').focus();
+      });
+
+      // 回复提交：POST /api/comment/add，parentId 为被回复的一级评论 ID
+      commentList.addEventListener('submit', function (event) {
+        if (!event.target.classList.contains('reply-form')) return;
+        event.preventDefault();
+        if (!api.requireLogin()) return;
+
+        var form = event.target;
+        var input = form.querySelector('input');
+        var text = input.value.trim();
+        if (!text) {
+          toast('回复内容不能为空', 'error');
+          input.focus();
+          return;
+        }
+        if (text.length > 500) {
+          toast('回复不能超过 500 字', 'error');
+          input.focus();
+          return;
+        }
+
+        var parentId = Number(form.dataset.replyForm) || 0;
+        var submitBtn = form.querySelector('button');
+        submitBtn.disabled = true;
+
+        api.http.post('/api/comment/add', { newsId: newsId, content: text, parentId: parentId })
+          .then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            if (data.visibleCommentCount !== undefined) setTotal(data.visibleCommentCount);
+            toast('回复已发出', 'success');
+            loadComments(true);
+          }, function (error) {
+            toast(api.errorMessage(error), 'error');
+          })
+          .then(function () {
+            submitBtn.disabled = false;
+          });
+      });
+
+      loadMoreBtn.addEventListener('click', function () {
+        if (commentState.loaded >= commentState.total) return;
+        loadComments(false);
+      });
+
+      /* ------------------------------------------------------------------------
+       * 详情：GET /api/news/detail/{id}
+       * ---------------------------------------------------------------------- */
+      function categoryNameOf(categoryId) {
+        return api.categoryName(categories, categoryId);
+      }
+
+      function renderDetail(data) {
+        article = data;
+        var title = api.text(data.title, '无标题');
+        document.title = title + ' · 福软头条';
+
+        $('articleTitle').textContent = title;
+        $('articleLead').textContent = api.text(data.summary, '');
+        $('articleLead').hidden = !data.summary;
+        $('articleCategory').textContent = categoryNameOf(data.categoryId);
+        $('articlePinned').hidden = true;
+
+        var author = api.text(data.author, '未知作者');
+        $('metaAuthorName').textContent = author;
+        $('metaAuthorAvatar').textContent = author.charAt(0) || '编';
+        $('metaTimeText').textContent = api.formatDateTime(data.publishTime);
+        // 展示后端返回的真实阅读量与评论数
+        $('metaViewItem').hidden = false;
+        $('metaViewCount').textContent = String(data.viewCount === undefined || data.viewCount === null ? 0 : data.viewCount);
+        if (data.commentCount !== undefined && data.commentCount !== null) {
+          $('metaCommentCount').textContent = String(data.commentCount);
+        }
+        $('metaSourceItem').hidden = true;
+
+        var categoryHref = 'index.html?categoryId=' + encodeURIComponent(data.categoryId || '');
+        var breadcrumb = $('breadcrumbCategory');
+        breadcrumb.textContent = categoryNameOf(data.categoryId);
+        breadcrumb.href = categoryHref;
+        $('breadcrumbCurrent').textContent = title;
+
+        var tagLink = $('articleTagCategory');
+        // 兼容：加载占位会重置 prose，标签元素可能已被移除，此时跳过而不中断正文渲染
+        if (tagLink) {
+          tagLink.textContent = categoryNameOf(data.categoryId);
+          tagLink.href = categoryHref;
+        }
+
+        // 正文：渲染后端富文本，空内容给出占位
+        prose.innerHTML = api.text(data.content, '') || '<p>暂无正文内容</p>';
+        if (data.coverUrl) {
+          var figure = document.createElement('figure');
+          figure.className = 'article-figure';
+          var img = document.createElement('img');
+          img.src = data.coverUrl;
+          img.alt = title;
+          img.width = 800;
+          img.height = 450;
+          figure.appendChild(img);
+          prose.insertBefore(figure, prose.firstChild);
+        }
+
+        refreshToc();
+        bindProseImages();
+      }
+
+      // 详情不可用（404 / 参数错误）：给出提示、回首页入口与相关推荐
+      function showArticleError(error) {
+        var message = api.errorMessage(error);
+        $('articleTitle').textContent = '页面不存在';
+        $('articleCategory').hidden = true;
+        $('articlePinned').hidden = true;
+        $('articleLead').hidden = true;
+        $('metaAuthor').hidden = true;
+        $('metaSourceItem').hidden = true;
+        $('metaTime').hidden = true;
+        $('metaViewItem').hidden = true;
+        $('commentsSection').hidden = true;
+        $('tocCard').hidden = true;
+        $('breadcrumbCurrent').textContent = '页面不存在';
+        document.title = '页面不存在 · 福软头条';
+
+        prose.innerHTML = '<div class="empty-state is-visible" style="margin:30px 0;">' +
+          '<p class="empty-title">' + esc(message) + '</p>' +
+          '<p class="empty-desc">这篇已撤下，您可以看看下面这几篇。</p>' +
+          '<a class="btn btn-outline btn-sm" href="index.html">回首页</a>' +
+        '</div>';
+      }
+
+      function loadDetail() {
+        if (!newsId) {
+          showArticleError({ response: { data: { message: '页面不存在或参数不正确' } } });
+          return;
+        }
+        prose.innerHTML = '<p class="muted">正文加载中…</p>';
+        api.http.get('/api/news/detail/' + encodeURIComponent(newsId)).then(function (response) {
+          var data = response.data && response.data.data;
+          if (!data) {
+            throw { response: { data: { message: '内容不存在或已下线' } } };
+          }
+          renderDetail(data);
+          loadComments(true);
+        }, showArticleError);
+      }
+
+      /* 相关推荐：GET /api/news/list 取最新新闻，排除当前文章 */
+      function loadRelated(excludeId) {
+        api.http.get('/api/news/list', { params: { page: 1, size: 6, sort: 'publishTime_desc' } })
+          .then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            var list = (data.list || []).filter(function (item) {
+              return String(item.newsId) !== String(excludeId);
+            }).slice(0, 3);
+
+            if (!list.length) {
+              $('relatedList').innerHTML = '<p class="muted">暂无相关推荐</p>';
+              return;
+            }
+            $('relatedList').innerHTML = list.map(function (item) {
+              return '<a class="related-item" href="detail.html?id=' + encodeURIComponent(item.newsId) + '">' +
+                '<img src="' + esc(api.cover(item.coverUrl)) + '" alt="' + esc(api.text(item.title, '新闻')) + '" width="80" height="58">' +
+                '<span><span class="rel-title">' + esc(api.text(item.title, '无标题')) + '</span>' +
+                '<span class="rel-date">' + esc(api.formatDateTime(item.publishTime)) + '</span></span>' +
+              '</a>';
+            }).join('');
+          }, function () {
+            $('relatedList').innerHTML = '<p class="muted">加载失败</p>';
+          });
+      }
+
+      /* 收藏：POST /api/collection/toggle  { newsId } */
+      function favKey() {
+        return 'ft_fav_news' + (user && user.userId ? '_' + user.userId : '');
+      }
+
+      function isFavoritedLocal() {
+        try {
+          return JSON.parse(localStorage.getItem(favKey()) || '[]').map(String).indexOf(String(newsId)) > -1;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function paintCollect(active) {
+        var btn = $('collectBtn');
+        if (!btn) return;
+        btn.classList.toggle('is-active', active);
+        btn.style.color = active ? 'var(--brand)' : '';
+        btn.setAttribute('aria-pressed', String(active));
+        btn.querySelector('span').textContent = active ? '已收藏' : '收藏';
+      }
+
+      $('collectBtn').addEventListener('click', function () {
+        if (!api.requireLogin()) return;
+        if (!newsId) {
+          toast('内容不存在，无法收藏', 'error');
+          return;
+        }
+        var btn = $('collectBtn');
+        if (btn.dataset.loading === '1') return;
+        btn.dataset.loading = '1';
+        btn.disabled = true;
+
+        api.http.post('/api/collection/toggle', { newsId: newsId })
+          .then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            var active = !!data.favorited;
+
+            var list = [];
+            try { list = JSON.parse(localStorage.getItem(favKey()) || '[]').map(String); } catch (e) { list = []; }
+            var index = list.indexOf(String(newsId));
+            if (active && index === -1) list.push(String(newsId));
+            if (!active && index > -1) list.splice(index, 1);
+            try { localStorage.setItem(favKey(), JSON.stringify(list)); } catch (e) { /* 忽略 */ }
+
+            paintCollect(active);
+            toast(active ? '已加入收藏' : '已取消收藏', 'success');
+          }, function (error) {
+            toast(api.errorMessage(error), 'error');
+          })
+          .then(function () {
+            btn.dataset.loading = '';
+            btn.disabled = false;
+          });
+      });
+
+      /* 搜索 */
+      var searchForm = $('searchForm');
+      searchForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var word = $('searchInput').value.trim();
+        if (!word) {
+          toast('请输入搜索词', 'error');
+          $('searchInput').focus();
+          return;
+        }
+        location.href = 'index.html?kw=' + encodeURIComponent(word);
+      });
+
+      initAuth();
+      paintCollect(isFavoritedLocal());
+
+      // 启动：先取栏目列表（用于栏目名展示），再加载详情与相关推荐
+      api.loadCategories().then(function (list) {
+        categories = list || [];
+      }, function () {
+        categories = [];
+      }).then(function () {
+        loadDetail();
+        loadRelated(newsId);
+      });
+    })();
+  </script>
+</body>
+</html>

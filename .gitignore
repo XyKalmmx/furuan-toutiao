@@ -1,0 +1,24 @@
+# 构建产物与依赖工具
+backend/target/
+tools/
+dist/
+
+# 本机环境脚本（含本机绝对路径，不入库）
+/MySQL启动服务.bat
+/编译启动后端.bat
+
+# 设计/截图过程缓存与展示用临时文件
+.design/
+.screenshots/
+.trae-html-share-packages/
+screenshots/*.miora
+screenshots/*.html
+*.log
+*.bak
+
+# IDE / 系统文件
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

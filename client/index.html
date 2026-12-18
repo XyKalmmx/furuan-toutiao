@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>福软头条 · 福州软件职业技术学院新闻门户</title>
+  <meta name="description" content="福软头条是福州软件职业技术学院官方新闻门户，发布校园动态、通知公告、教学科研、学生活动与招生就业资讯。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">跳到主要内容</a>
+
+  <div class="maintenance-bar" id="maintenanceBar" role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
+    </svg>
+    <span><strong>系统维护提醒：</strong>门户将于今晚 23:00 起进行例行维护，预计 30 分钟，期间可能短暂无法访问。</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="福软头条首页">
+        <span class="brand-mark" aria-hidden="true">福</span>
+        <span class="brand-text">
+          <span class="site-name">福软头条</span>
+          <span class="site-sub">Fuzhou Software Vocational College</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="栏目导航">
+        <a class="nav-link" data-cat="" href="index.html">首页</a>
+        <a class="nav-link" data-cat="campus" href="index.html?cat=campus">校园动态</a>
+        <a class="nav-link" data-cat="notice" href="index.html?cat=notice">通知公告</a>
+        <a class="nav-link" data-cat="research" href="index.html?cat=research">教学科研</a>
+        <a class="nav-link" data-cat="activity" href="index.html?cat=activity">学生活动</a>
+        <a class="nav-link" data-cat="career" href="index.html?cat=career">招生就业</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-form" id="searchForm" action="index.html" method="get" role="search">
+          <input class="search-input" id="searchInput" type="search" name="kw" placeholder="搜索新闻、通知…" autocomplete="off" aria-label="搜索新闻">
+          <button class="search-btn" type="submit" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-links" id="authLinks">
+          <a class="link-ghost" href="login.html?mode=register">注册</a>
+          <a class="btn btn-primary" href="login.html?redirect=index.html">登录</a>
+        </div>
+
+        <div class="user-menu" id="userMenu" hidden>
+          <button class="user-trigger" id="userTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="headerAvatar">阿</span>
+            <span class="user-name" id="headerName">阿泽</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="dropdown" id="userDropdown" role="menu">
+            <div class="dropdown-user">
+              <strong id="dropdownName">阿泽</strong>
+              <span id="dropdownAccount">user01 · 普通用户</span>
+            </div>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c.7-4 3.6-6 7.5-6s6.8 2 7.5 6"></path>
+              </svg>
+              个人中心
+            </a>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=comments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-6.2A8.5 8.5 0 1 1 21 12Z"></path>
+              </svg>
+              我的评论
+            </a>
+            <a class="dropdown-item" role="menuitem" href="profile.html?tab=submissions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>
+              </svg>
+              我的投稿
+            </a>
+            <div class="dropdown-sep"></div>
+            <button class="dropdown-item" id="logoutBtn" type="button" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"></path>
+              </svg>
+              退出登录
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <h1 class="sr-only" id="pageH1">福软头条 · 福州软件职业技术学院新闻门户</h1>
+    <section class="hero" id="heroSection">
+      <div class="container">
+        <div class="hero-grid" id="heroGrid"></div>
+      </div>
+    </section>
+
+    <section class="channel-bleed bleed" id="channelSection" aria-label="栏目速览">
+      <div class="container">
+        <div class="channel-bleed-head">
+          <strong>按栏目浏览</strong>
+          <span>从你关心的版块开始</span>
+        </div>
+        <nav class="kv" aria-label="栏目快捷入口">
+          <a class="kv-item" href="index.html?cat=notice"><span class="kv-label">通知公告</span></a>
+          <a class="kv-item" href="index.html?cat=campus"><span class="kv-label">校园动态</span></a>
+          <a class="kv-item" href="index.html?cat=activity"><span class="kv-label">学生活动</span></a>
+          <a class="kv-item" href="index.html?cat=research"><span class="kv-label">教学科研</span></a>
+          <a class="kv-item" href="index.html?cat=career"><span class="kv-label">招生就业</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-hero" id="latestSection">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-heading">
+            <h2 class="section-title" id="listTitle">最新发布</h2>
+            <span class="section-sub" id="sectionSub">按发布时间倒序</span>
+            <span id="sortSwitch" role="group" aria-label="排序方式" style="display:inline-flex;gap:6px;">
+              <button class="tag tag-brand" type="button" data-sort="latest">最新</button>
+              <button class="tag tag-outline" type="button" data-sort="hot">热门</button>
+            </span>
+          </div>
+          <a class="section-more" href="profile.html?tab=submit">
+            我要投稿
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="result-bar" id="resultBar"></div>
+
+        <div class="content-grid">
+          <div>
+            <div class="news-list" id="newsList"></div>
+
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5M8.5 11h5"></path>
+                </svg>
+              </div>
+              <p class="empty-title">没有找到相关内容</p>
+              <p class="empty-desc">换个关键词，或者清除筛选条件看看全部新闻。</p>
+              <a class="btn btn-outline btn-sm" href="index.html">清除筛选</a>
+            </div>
+
+            <nav class="pagination" id="pagination" aria-label="新闻分页"></nav>
+          </div>
+
+          <aside class="rail" aria-label="侧栏">
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M13 3 5 14h6l-1 7 8-11h-6z"></path>
+                  </svg>
+                  近期发布
+                </h3>
+                <span class="section-sub">最新 5 篇</span>
+              </div>
+              <ol class="hot-list" id="hotList"></ol>
+            </div>
+
+            <div class="cta-card">
+              <p class="cta-eyebrow">Campus Voice</p>
+              <h3 class="cta-title">让校园听见你的声音</h3>
+              <p class="cta-desc">记录身边的福软故事，分享有价值的校园观察。稿件通过审核后将在门户发布。</p>
+              <a class="btn" href="profile.html?tab=submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                我要投稿
+              </a>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">编辑部提示</h3>
+              </div>
+              <p class="muted" style="line-height:1.8;margin:0;">
+                投稿前请确认信息真实、图片清晰，并注明作者与来源。审核结果可在「个人中心 → 我的投稿」查看。
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">福</span>
+            <span class="brand-text">
+              <span class="site-name">福软头条</span>
+              <span class="site-sub">Fuzhou Software Vocational College</span>
+            </span>
+          </a>
+          <p class="footer-desc">福州软件职业技术学院官方新闻门户。聚焦校园动态、教学科研与师生故事，记录福软每一步成长。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">快速导航</h3>
+          <nav class="footer-links" aria-label="页脚导航">
+            <a href="index.html">首页</a>
+            <a href="index.html?cat=campus">校园动态</a>
+            <a href="index.html?cat=notice">通知公告</a>
+            <a href="index.html?cat=activity">学生活动</a>
+            <a href="index.html?cat=career">招生就业</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">服务与帮助</h3>
+          <nav class="footer-links" aria-label="服务导航">
+            <a href="profile.html?tab=submit">我要投稿</a>
+            <a href="profile.html?tab=info">个人中心</a>
+            <a href="login.html?redirect=index.html">登录账号</a>
+            <a href="login.html?mode=register">注册账号</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 福州软件职业技术学院 · 党委宣传部主办<span class="footer-sep">|</span>闽ICP备12005417号-1</p>
+        <p>福软融媒体中心维护<span class="footer-sep">|</span>投稿邮箱：news@fzrj.edu.cn</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirmTitle">确认操作</h3>
+        <button class="modal-close" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="confirmBody">确定要继续吗？</div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" type="button" data-close>取消</button>
+        <button class="btn btn-primary btn-sm" type="button" id="confirmOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/news.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var api = window.FT.api;
+
+      var params = new URLSearchParams(location.search);
+      var currentCat = params.get('cat') || '';
+      var currentCategoryIdParam = params.get('categoryId') || '';
+      var currentKw = (params.get('kw') || '').trim();
+      var currentSort = params.get('sort') === 'hot' ? 'hot' : 'latest';
+      var PAGE_SIZE = 10;
+      var state = { page: 1, total: 0, categories: [], categoryId: null };
+
+      var heroSection = document.getElementById('heroSection');
+      var heroGrid = document.getElementById('heroGrid');
+      var newsList = document.getElementById('newsList');
+      var pagination = document.getElementById('pagination');
+      var emptyState = document.getElementById('emptyState');
+      var resultBar = document.getElementById('resultBar');
+      var listTitle = document.getElementById('listTitle');
+      var sectionSub = document.getElementById('sectionSub');
+      var hotList = document.getElementById('hotList');
+      var searchInput = document.getElementById('searchInput');
+      var searchForm = document.getElementById('searchForm');
+      var toastRoot = document.getElementById('toastRoot');
+      var sortSwitch = document.getElementById('sortSwitch');
+
+      var CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
+      var USER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c.7-4 3.6-6 7.5-6s6.8 2 7.5 6"></path></svg>';
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function highlight(text) {
+        var safe = esc(text);
+        if (!currentKw) return safe;
+        var word = esc(currentKw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp('(' + word + ')', 'gi'), '<mark>$1</mark>');
+      }
+
+      function buildUrl(cat, kw, sort) {
+        var query = new URLSearchParams();
+        if (cat) query.set('cat', cat);
+        if (kw) query.set('kw', kw);
+        if (sort === 'hot') query.set('sort', 'hot');
+        var qs = query.toString();
+        return 'index.html' + (qs ? '?' + qs : '');
+      }
+
+      // 当前栏目名称：优先使用后端返回的栏目名，失败时回退到本地映射
+      function currentCategoryName() {
+        if (!currentCat && !state.categoryId) return '';
+        var name = api.categoryName(state.categories, state.categoryId);
+        if (name !== '未分类') return name;
+        return api.CATEGORY_NAMES[currentCat] || '栏目新闻';
+      }
+
+      // 前端 sort 语义映射到后端排序参数
+      function backendSort() {
+        // 热门按浏览量倒序，其余按发布时间倒序
+        return currentSort === 'hot' ? 'viewCount_desc' : 'publishTime_desc';
+      }
+
+      // 解析 URL 中的栏目参数：支持 ?cat=campus 与 ?categoryId=1 两种写法
+      function resolveCategory() {
+        if (currentCategoryIdParam) {
+          state.categoryId = Number(currentCategoryIdParam) || null;
+          if (!currentCat) currentCat = api.slugByCategoryId(state.categories, state.categoryId);
+          return;
+        }
+        state.categoryId = api.categoryIdBySlug(state.categories, currentCat);
+      }
+
+      // 顶部焦点图：使用第一页前三篇，仅首页默认排序时展示
+      function renderHero(list) {
+        if (currentCat || currentCategoryIdParam || currentKw || currentSort === 'hot' || state.page !== 1 || !list || !list.length) {
+          heroSection.hidden = true;
+          heroGrid.innerHTML = '';
+          return;
+        }
+        heroSection.hidden = false;
+        var main = list[0];
+        var side = list.slice(1, 3);
+
+        function meta(item) {
+          return '<div class="hero-meta">' +
+            '<span>' + CLOCK_SVG + esc(api.formatDateTime(item.publishTime)) + '</span>' +
+            '<span>' + USER_SVG + esc(api.text(item.author, '未知作者')) + '</span>' +
+          '</div>';
+        }
+
+        heroGrid.innerHTML =
+          '<a class="hero-card hero-main" href="detail.html?id=' + encodeURIComponent(main.newsId) + '">' +
+            '<img src="' + esc(api.cover(main.coverUrl)) + '" alt="' + esc(api.text(main.title, '新闻封面')) + '" width="800" height="450">' +
+            '<div class="hero-body">' +
+              '<span class="hero-tag">' + esc(api.categoryName(state.categories, main.categoryId)) + '</span>' +
+              '<h2 class="hero-title">' + esc(api.text(main.title, '无标题')) + '</h2>' +
+              '<p class="hero-summary">' + esc(api.text(main.summary, '暂无摘要')) + '</p>' +
+              meta(main) +
+            '</div>' +
+          '</a>' +
+          '<div class="hero-side">' +
+            side.map(function (item) {
+              return '<a class="hero-card" href="detail.html?id=' + encodeURIComponent(item.newsId) + '">' +
+                '<img src="' + esc(api.cover(item.coverUrl)) + '" alt="' + esc(api.text(item.title, '新闻封面')) + '" width="800" height="450">' +
+                '<div class="hero-body">' +
+                  '<span class="hero-tag">' + esc(api.categoryName(state.categories, item.categoryId)) + '</span>' +
+                  '<h2 class="hero-title">' + esc(api.text(item.title, '无标题')) + '</h2>' +
+                  meta(item) +
+                '</div>' +
+              '</a>';
+            }).join('') +
+          '</div>';
+      }
+
+      function renderResultBar(total) {
+        if (!currentCat && !currentCategoryIdParam && !currentKw) {
+          resultBar.classList.remove('is-visible');
+          resultBar.innerHTML = '';
+          return;
+        }
+        var chips = '';
+        if (currentCat || state.categoryId) {
+          chips += '<span class="filter-chip">栏目：' + esc(currentCategoryName() || '全部') +
+            '<button type="button" data-clear="cat" aria-label="清除栏目筛选">' +
+            '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 6 12 12M18 6 6 18"></path></svg>' +
+            '</button></span>';
+        }
+        if (currentKw) {
+          chips += '<span class="filter-chip">关键词：' + esc(currentKw) +
+            '<button type="button" data-clear="kw" aria-label="清除关键词筛选">' +
+            '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 6 12 12M18 6 6 18"></path></svg>' +
+            '</button></span>';
+        }
+        resultBar.innerHTML = '<span>共找到 <strong>' + total + '</strong> 篇相关新闻</span>' + chips;
+        resultBar.classList.add('is-visible');
+        resultBar.querySelectorAll('[data-clear]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (btn.dataset.clear === 'cat') location.href = buildUrl('', currentKw, currentSort);
+            else location.href = buildUrl(currentCat, '', currentSort);
+          });
+        });
+      }
+
+      function renderHeading() {
+        var pageH1 = document.getElementById('pageH1');
+        var sortText = currentSort === 'hot' ? '按热度排序' : '按发布时间倒序';
+
+        if (currentKw) {
+          listTitle.textContent = '搜索结果';
+          if (pageH1) pageH1.textContent = '搜索结果：' + currentKw + ' · 福软头条';
+          sectionSub.textContent = '关键词：' + currentKw;
+        } else if (currentCat || state.categoryId) {
+          var name = currentCategoryName() || '栏目新闻';
+          listTitle.textContent = name;
+          if (pageH1) pageH1.textContent = name + ' · 福软头条';
+          sectionSub.textContent = '该栏目全部已发布新闻 · ' + sortText;
+        } else {
+          listTitle.textContent = currentSort === 'hot' ? '热门新闻' : '最新发布';
+          if (pageH1) pageH1.textContent = '福软头条 · 福州软件职业技术学院新闻门户';
+          sectionSub.textContent = sortText;
+        }
+      }
+
+      // 渲染新闻卡片：只使用后端返回字段，缺失字段用占位值
+      function renderList(list) {
+        renderHeading();
+        renderResultBar(state.total);
+
+        if (!list.length) {
+          newsList.innerHTML = '';
+          newsList.style.display = 'none';
+          emptyState.classList.add('is-visible');
+          pagination.innerHTML = '';
+          return;
+        }
+
+        emptyState.classList.remove('is-visible');
+        newsList.style.display = '';
+        newsList.innerHTML = list.map(function (item) {
+          var id = encodeURIComponent(item.newsId);
+          var title = api.text(item.title, '无标题');
+          var summary = api.text(item.summary, '暂无摘要');
+          var category = api.categoryName(state.categories, item.categoryId);
+          var categoryHref = item.categoryId
+            ? 'index.html?categoryId=' + encodeURIComponent(item.categoryId) + (currentSort === 'hot' ? '&sort=hot' : '')
+            : 'index.html';
+          var date = api.formatDateTime(item.publishTime, false);
+          var fullTime = api.formatDateTime(item.publishTime);
+          var author = api.text(item.author, '未知作者');
+          return '<article class="news-card">' +
+            '<a class="news-cover" href="detail.html?id=' + id + '" aria-label="' + esc(title) + '">' +
+              '<img src="' + esc(api.cover(item.coverUrl)) + '" alt="' + esc(title) + '" width="800" height="450" loading="lazy">' +
+            '</a>' +
+            '<div class="news-body">' +
+              '<div class="news-cat">' +
+                '<a href="' + categoryHref + '">' + esc(category) + '</a>' +
+                '<span class="dot"></span><span class="date">' + esc(date) + '</span>' +
+              '</div>' +
+              '<h3 class="news-title"><a href="detail.html?id=' + id + '">' + highlight(title) + '</a></h3>' +
+              '<p class="news-summary">' + highlight(summary) + '</p>' +
+              '<div class="news-meta">' +
+                '<span>' + CLOCK_SVG + esc(fullTime) + '</span>' +
+                '<span>' + USER_SVG + esc(author) + '</span>' +
+                '<span>' + esc(String(item.viewCount || 0)) + ' 浏览</span>' +
+                '<span>' + esc(String(item.commentCount || 0)) + ' 评论</span>' +
+                '<button class="ft-fav" type="button" data-fav="' + id + '" aria-pressed="false">收藏</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        if (window.FTNews && typeof window.FTNews.refreshFavorites === 'function') {
+          window.FTNews.refreshFavorites(newsList);
+        }
+      }
+
+      function setListLoading(message) {
+        emptyState.classList.remove('is-visible');
+        newsList.style.display = '';
+        newsList.innerHTML = '<p class="muted" style="padding:48px 0;text-align:center;">' + esc(message || '新闻加载中…') + '</p>';
+        pagination.innerHTML = '';
+      }
+
+      function renderListError(error) {
+        emptyState.classList.remove('is-visible');
+        newsList.style.display = '';
+        newsList.innerHTML = '<div style="padding:40px 0;text-align:center;">' +
+          '<p class="muted" style="margin-bottom:14px;">' + esc(api.errorMessage(error)) + '</p>' +
+          '<button class="btn btn-outline btn-sm" type="button" id="newsRetry">重新加载</button>' +
+        '</div>';
+        pagination.innerHTML = '';
+        var retry = document.getElementById('newsRetry');
+        if (retry) retry.addEventListener('click', function () { loadNews(state.page); });
+      }
+
+      // 栏目在后端不存在时给出明确提示，避免把所有新闻误显示成该栏目内容
+      function showCategoryMissing() {
+        heroSection.hidden = true;
+        heroGrid.innerHTML = '';
+        emptyState.classList.remove('is-visible');
+        newsList.style.display = '';
+        newsList.innerHTML = '<p class="muted" style="padding:48px 0;text-align:center;">该栏目暂未开放，可浏览其他栏目。</p>';
+        pagination.innerHTML = '';
+        renderHeading();
+      }
+
+      // 新闻列表：GET /api/news/list?categoryId=&keyword=&sort=&page=&size=
+      // 关键词由后端匹配标题/摘要/正文并分页，避免前端拉全量本地过滤
+      function loadNews(page) {
+        state.page = page || 1;
+        setListLoading(currentKw ? '正在搜索…' : undefined);
+        var query = { page: state.page, size: PAGE_SIZE, sort: backendSort() };
+        if (state.categoryId) query.categoryId = state.categoryId;
+        if (currentKw) query.keyword = currentKw;
+
+        api.http.get('/api/news/list', { params: query }).then(function (response) {
+          var data = (response.data && response.data.data) || {};
+          var list = data.list || [];
+          state.total = data.total || 0;
+          renderList(list);
+          renderPagination(state.total);
+          renderHero(currentKw ? [] : list);
+        }, renderListError);
+      }
+
+      // 翻页：统一重新请求后端，搜索与普通列表走同一套分页
+      function goPage(page) {
+        loadNews(page);
+        document.getElementById('latestSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderPagination(total) {
+        if (!total) {
+          pagination.innerHTML = '';
+          return;
+        }
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        var html = '<button class="page-btn" type="button" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"></path></svg>上一页</button>';
+        for (var i = 1; i <= totalPages; i++) {
+          html += '<button class="page-num' + (i === state.page ? ' is-active' : '') + '" type="button" data-page="' + i + '">' + i + '</button>';
+        }
+        html += '<button class="page-btn" type="button" data-page="' + (state.page + 1) + '"' + (state.page === totalPages ? ' disabled' : '') + '>下一页' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"></path></svg></button>';
+        html += '<span class="page-info">第 ' + state.page + ' / ' + totalPages + ' 页 · 共 ' + total + ' 篇</span>';
+        pagination.innerHTML = html;
+
+        pagination.querySelectorAll('[data-page]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var page = Number(btn.dataset.page);
+            if (!page) return;
+            goPage(page);
+          });
+        });
+      }
+
+      // 侧栏近期发布：GET /api/news/list 取最新 5 篇
+      function renderHot() {
+        api.http.get('/api/news/list', { params: { page: 1, size: 5, sort: 'publishTime_desc' } })
+          .then(function (response) {
+            var data = (response.data && response.data.data) || {};
+            var list = data.list || [];
+            if (!list.length) {
+              hotList.innerHTML = '<li class="hot-item"><span class="muted">暂无新闻</span></li>';
+              return;
+            }
+            hotList.innerHTML = list.map(function (item, index) {
+              return '<li class="hot-item">' +
+                '<span class="hot-rank">' + (index + 1) + '</span>' +
+                '<div><a class="hot-title" href="detail.html?id=' + encodeURIComponent(item.newsId) + '">' + esc(api.text(item.title, '无标题')) + '</a>' +
+                '<div class="hot-meta">' + esc(api.categoryName(state.categories, item.categoryId)) + ' · ' + esc(api.formatDateTime(item.publishTime, false)) + '</div></div>' +
+              '</li>';
+            }).join('');
+          }, function () {
+            hotList.innerHTML = '<li class="hot-item"><span class="muted">加载失败</span></li>';
+          });
+      }
+
+      function updateSortButtons() {
+        if (!sortSwitch) return;
+        sortSwitch.querySelectorAll('[data-sort]').forEach(function (btn) {
+          var active = btn.dataset.sort === currentSort;
+          btn.classList.toggle('tag-brand', active);
+          btn.classList.toggle('tag-outline', !active);
+        });
+      }
+
+      function bindSort() {
+        if (!sortSwitch) return;
+        updateSortButtons();
+        sortSwitch.querySelectorAll('[data-sort]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (currentSort === btn.dataset.sort) return;
+            currentSort = btn.dataset.sort;
+            var url = new URL(location.href);
+            if (currentSort === 'hot') url.searchParams.set('sort', 'hot');
+            else url.searchParams.delete('sort');
+            try {
+              history.replaceState(null, '', url.pathname.split('/').pop() + url.search);
+            } catch (e) {
+              /* file:// 预览时 History API 可能不可用，忽略即可 */
+            }
+            updateSortButtons();
+            loadNews(1);
+          });
+        });
+      }
+
+      function setActiveNav() {
+        var links = document.querySelectorAll('.main-nav .nav-link');
+        links.forEach(function (link) {
+          var isActive = currentCat
+            ? link.dataset.cat === currentCat
+            : (!currentCategoryIdParam && link.dataset.cat === '');
+          link.classList.toggle('is-active', isActive);
+        });
+      }
+
+      function toast(message, type) {
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type === 'error' ? 'is-error' : 'is-success');
+        var icon = type === 'error'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17h.01"></path></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>';
+        el.innerHTML = icon + '<span>' + esc(message) + '</span>';
+        toastRoot.appendChild(el);
+        setTimeout(function () {
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.remove(); }, 220);
+        }, 2600);
+      }
+
+      var confirmModal = document.getElementById('confirmModal');
+      var confirmTitle = document.getElementById('confirmTitle');
+      var confirmBody = document.getElementById('confirmBody');
+      var confirmOk = document.getElementById('confirmOk');
+      var pendingAction = null;
+
+      function openConfirm(title, body, action) {
+        confirmTitle.textContent = title;
+        confirmBody.textContent = body;
+        pendingAction = action;
+        confirmModal.classList.add('is-open');
+        confirmModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+        confirmOk.focus();
+      }
+
+      function closeConfirm() {
+        confirmModal.classList.remove('is-open');
+        confirmModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+        pendingAction = null;
+      }
+
+      confirmOk.addEventListener('click', function () {
+        var action = pendingAction;
+        closeConfirm();
+        if (action) action();
+      });
+      confirmModal.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', closeConfirm);
+      });
+      confirmModal.addEventListener('click', function (event) {
+        if (event.target === confirmModal) closeConfirm();
+      });
+
+      function initAuth() {
+        var user = null;
+        try { user = JSON.parse(localStorage.getItem('ft_user') || 'null'); } catch (e) { user = null; }
+
+        var authLinks = document.getElementById('authLinks');
+        var userMenu = document.getElementById('userMenu');
+        var trigger = document.getElementById('userTrigger');
+        var dropdown = document.getElementById('userDropdown');
+
+        if (!user) {
+          authLinks.hidden = false;
+          userMenu.hidden = true;
+          return;
+        }
+
+        authLinks.hidden = true;
+        userMenu.hidden = false;
+        var name = user.nickname || user.account || '同学';
+        var initial = name.charAt(0);
+        document.getElementById('headerName').textContent = name;
+        document.getElementById('headerAvatar').textContent = initial;
+        document.getElementById('dropdownName').textContent = name;
+        document.getElementById('dropdownAccount').textContent = (user.account || '') + ' · ' + (user.roleText || '普通用户');
+
+        function toggle(open) {
+          var willOpen = typeof open === 'boolean' ? open : !dropdown.classList.contains('is-open');
+          dropdown.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
+        }
+
+        trigger.addEventListener('click', function (event) {
+          event.stopPropagation();
+          toggle();
+        });
+        dropdown.addEventListener('click', function (event) { event.stopPropagation(); });
+        document.addEventListener('click', function () { toggle(false); });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') toggle(false);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+          toggle(false);
+          openConfirm('退出登录', '退出后需要重新登录才能发表评论和投稿，确定继续吗？', function () {
+            localStorage.removeItem('ft_token');
+            localStorage.removeItem('ft_user');
+            toast('已退出登录');
+            setTimeout(function () { location.reload(); }, 500);
+          });
+        });
+      }
+
+      function initSearch() {
+        searchInput.value = currentKw;
+        searchForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var word = searchInput.value.trim();
+          if (!word) {
+            toast('请输入搜索词', 'error');
+            searchInput.focus();
+            return;
+          }
+          location.href = buildUrl(currentCat, word, currentSort);
+        });
+      }
+
+      initSearch();
+      initAuth();
+      bindSort();
+
+      // 先加载栏目列表（GET /api/category/list）把 URL 参数解析成栏目 ID，再拉新闻列表
+      api.loadCategories().then(function (list) {
+        state.categories = list || [];
+        resolveCategory();
+        setActiveNav();
+        renderHot();
+        if (currentCat && !state.categoryId) {
+          showCategoryMissing();
+        } else {
+          loadNews(1);
+        }
+      }, function (error) {
+        state.categories = [];
+        resolveCategory();
+        setActiveNav();
+        toast(api.errorMessage(error), 'error');
+        renderHot();
+        loadNews(1);
+      });
+    })();
+  </script>
+</body>
+</html>

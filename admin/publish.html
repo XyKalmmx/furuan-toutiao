@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布新闻 · 福软头条管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-menu="publish">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">福</span>
+      <span class="admin-brand-text">
+        <strong>福软头条</strong>
+        <span>内容管理后台</span>
+      </span>
+    </a>
+    <nav class="admin-menu" data-admin-menu aria-label="后台菜单">
+      <a class="menu-item" data-menu-key="dashboard" data-roles="ADMIN" href="dashboard.html">数据看板</a>
+      <a class="menu-item" data-menu-key="publish" data-roles="EDITOR,ADMIN" href="publish.html">发布新闻</a>
+      <a class="menu-item" data-menu-key="mine" data-roles="EDITOR,ADMIN" href="mine.html">我的投稿</a>
+      <a class="menu-item" data-menu-key="audit" data-roles="AUDITOR,ADMIN" href="audit-list.html">待审核新闻</a>
+      <a class="menu-item" data-menu-key="system" data-roles="ADMIN,AUDITOR" href="system-manage.html">系统管理</a>
+      <a class="menu-item" href="../client/index.html">返回前台</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-header">
+      <h1>发布新闻</h1>
+      <div class="admin-user">
+        <span class="avatar" data-admin-avatar>编</span>
+        <span><span data-admin-user-name>内容编辑</span> · <span data-admin-user-role>内容编辑</span></span>
+        <button class="admin-link-btn" type="button" data-admin-logout>退出</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-notice" data-page-guard role="alert" hidden></div>
+
+      <section class="panel" data-publish-panel>
+        <div class="panel-head">
+          <h2>新建稿件</h2>
+          <span class="muted">保存后自动提交审核（DRAFT → PENDING）</span>
+        </div>
+
+        <div class="admin-notice is-info" data-publish-result hidden>
+          <span data-publish-result-text></span>
+          <button class="admin-btn admin-btn-sm" type="button" data-retry-submit hidden>重新提交审核</button>
+        </div>
+
+        <form data-publish-form novalidate>
+          <div class="admin-form-grid">
+            <label class="admin-field is-full">
+              <span>新闻标题 <em>*</em></span>
+              <input class="admin-input" type="text" name="title" maxlength="100"
+                     placeholder="不超过 100 个字符" required>
+            </label>
+
+            <label class="admin-field">
+              <span>所属栏目 <em>*</em></span>
+              <select class="admin-select" name="categoryId" data-category-select required>
+                <option value="">栏目加载中…</option>
+              </select>
+            </label>
+
+            <label class="admin-field">
+              <span>作者 / 来源</span>
+              <input class="admin-input" type="text" name="author" maxlength="50"
+                     placeholder="不超过 50 个字符">
+            </label>
+
+            <label class="admin-field is-full">
+              <span>摘要</span>
+              <input class="admin-input" type="text" name="summary" maxlength="255"
+                     placeholder="不超过 255 个字符，可留空">
+            </label>
+
+            <label class="admin-field is-full">
+              <span>封面图片地址</span>
+              <input class="admin-input" type="text" name="coverUrl" maxlength="500"
+                     placeholder="http(s) 地址，可留空">
+            </label>
+
+            <label class="admin-field is-full">
+              <span>新闻正文 <em>*</em></span>
+              <textarea class="admin-textarea" name="content" rows="10"
+                        placeholder="请输入新闻正文" required></textarea>
+            </label>
+          </div>
+
+          <div class="admin-form-foot">
+            <span class="admin-form-error" data-form-error role="alert"></span>
+            <button class="admin-btn admin-btn-ghost" type="reset">清空</button>
+            <button class="admin-btn admin-btn-primary" type="submit" data-publish-submit>提交审核</button>
+          </div>
+        </form>
+
+        <p class="admin-hint">
+          流程说明：POST /api/news/add 先创建草稿，成功后立即调用 POST /api/news/submit/{id} 进入待审核。
+          只有审核通过（APPROVED）并由管理员发布（PUBLISHED）后，新闻才会在 C 端前台可见；
+          被驳回的稿件状态为“已驳回（REJECTED）”，修改后可重新提交。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>

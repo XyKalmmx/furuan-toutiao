@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统管理 · 福软头条管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-menu="system">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">福</span>
+      <span class="admin-brand-text">
+        <strong>福软头条</strong>
+        <span>内容管理后台</span>
+      </span>
+    </a>
+    <nav class="admin-menu" data-admin-menu aria-label="后台菜单">
+      <a class="menu-item" data-menu-key="dashboard" data-roles="ADMIN" href="dashboard.html">数据看板</a>
+      <a class="menu-item" data-menu-key="publish" data-roles="EDITOR,ADMIN" href="publish.html">发布新闻</a>
+      <a class="menu-item" data-menu-key="mine" data-roles="EDITOR,ADMIN" href="mine.html">我的投稿</a>
+      <a class="menu-item" data-menu-key="audit" data-roles="AUDITOR,ADMIN" href="audit-list.html">待审核新闻</a>
+      <a class="menu-item" data-menu-key="system" data-roles="ADMIN,AUDITOR" href="system-manage.html">系统管理</a>
+      <a class="menu-item" href="../client/index.html">返回前台</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-header">
+      <h1>系统管理</h1>
+      <div class="admin-user">
+        <span class="avatar" data-admin-avatar>管</span>
+        <span><span data-admin-user-name>管理员</span> · <span data-admin-user-role>管理员</span></span>
+        <button class="admin-link-btn" type="button" data-admin-logout>退出</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-notice" data-page-guard role="alert" hidden></div>
+
+      <section class="panel" data-system-panel>
+        <div class="panel-head">
+          <h2>用户管理</h2>
+          <span class="muted" data-user-count>加载中…</span>
+        </div>
+        <div class="admin-toolbar">
+          <button class="admin-btn admin-btn-primary" type="button" data-user-create>新建账号</button>
+          <button class="admin-btn admin-btn-ghost" type="button" data-user-refresh>刷新</button>
+        </div>
+        <div data-user-list>
+          <div class="admin-state">加载中…</div>
+        </div>
+        <p class="admin-hint">
+          后台自助注册仅在系统没有管理员时开放；已有管理员后，新账号统一在此创建并分配角色。
+          手机号与邮箱由后端脱敏返回；管理员不能停用或调整自己的账号（接口返回 403）。
+        </p>
+      </section>
+
+      <section class="panel" data-system-panel>
+        <div class="panel-head">
+          <h2>栏目管理</h2>
+          <span class="muted" data-category-count>加载中…</span>
+        </div>
+        <div class="admin-toolbar">
+          <button class="admin-btn admin-btn-primary" type="button" data-category-add>新增栏目</button>
+          <button class="admin-btn admin-btn-ghost" type="button" data-category-refresh>刷新</button>
+        </div>
+        <div data-category-list>
+          <div class="admin-state">加载中…</div>
+        </div>
+        <p class="admin-hint">
+          删除保护：栏目下只要还有新闻（含草稿、待审、已发布），后端会返回 409 并提示具体篇数，栏目不会被删除。
+        </p>
+      </section>
+
+      <section class="panel" data-system-panel>
+        <div class="panel-head">
+          <h2>评论管理</h2>
+          <span class="muted" data-comment-count>加载中…</span>
+        </div>
+        <div class="admin-toolbar">
+          <span class="admin-toolbar-label">新闻编号</span>
+          <input class="admin-input" type="number" min="1" step="1"
+                 placeholder="可不填" data-comment-news-id>
+          <span class="admin-toolbar-label">用户编号</span>
+          <input class="admin-input" type="number" min="1" step="1"
+                 placeholder="可不填" data-comment-user-id>
+          <span class="admin-toolbar-label">状态</span>
+          <select class="admin-select" data-comment-status>
+            <option value="">全部状态</option>
+            <option value="NORMAL">正常</option>
+            <option value="DELETED">已删除/已屏蔽</option>
+          </select>
+          <button class="admin-btn admin-btn-primary" type="button" data-comment-query>查询评论</button>
+        </div>
+        <div data-comment-list>
+          <div class="admin-state">加载中…</div>
+        </div>
+        <p class="admin-hint">
+          数据来源：GET /api/admin/comments（支持 newsId / userId / status 筛选）。
+          “删除”与“屏蔽”均为逻辑删除：DELETE /api/admin/comments/{id} 与
+          PUT /api/admin/comments/{id}/block 会把 status 改为 DELETED，C 端不再展示，评论记录保留。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/system.js"></script>
+</body>
+</html>

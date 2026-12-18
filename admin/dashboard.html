@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据看板 · 福软头条管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-menu="dashboard">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">福</span>
+      <span class="admin-brand-text">
+        <strong>福软头条</strong>
+        <span>内容管理后台</span>
+      </span>
+    </a>
+    <nav class="admin-menu" data-admin-menu aria-label="后台菜单">
+      <a class="menu-item" data-menu-key="dashboard" data-roles="ADMIN" href="dashboard.html">数据看板</a>
+      <a class="menu-item" data-menu-key="publish" data-roles="EDITOR,ADMIN" href="publish.html">发布新闻</a>
+      <a class="menu-item" data-menu-key="mine" data-roles="EDITOR,ADMIN" href="mine.html">我的投稿</a>
+      <a class="menu-item" data-menu-key="audit" data-roles="AUDITOR,ADMIN" href="audit-list.html">待审核新闻</a>
+      <a class="menu-item" data-menu-key="system" data-roles="ADMIN,AUDITOR" href="system-manage.html">系统管理</a>
+      <a class="menu-item" href="../client/index.html">返回前台</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-header">
+      <h1>数据看板</h1>
+      <div class="admin-user">
+        <span class="avatar" data-admin-avatar>管</span>
+        <span><span data-admin-user-name>管理员</span> · <span data-admin-user-role>管理员</span></span>
+        <button class="admin-link-btn" type="button" data-admin-logout>退出</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-notice" data-page-guard role="alert" hidden></div>
+
+      <section class="panel" data-dashboard-panel>
+        <div class="panel-head">
+          <h2>运营概览</h2>
+          <span class="muted">数据来源：GET /api/admin/dashboard（仅管理员）</span>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-label">今日发布量</span>
+            <strong class="stat-value" data-stat="todayPublishedCount">—</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">待审数</span>
+            <strong class="stat-value" data-stat="pendingAuditCount">—</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">已发布新闻数</span>
+            <strong class="stat-value" data-stat="publishedNewsTotal">—</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">总用户数</span>
+            <strong class="stat-value" data-stat="userTotal">—</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">总评论数</span>
+            <strong class="stat-value" data-stat="commentTotal">—</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">总阅读量</span>
+            <strong class="stat-value" data-stat="totalViewCount">—</strong>
+          </article>
+        </div>
+
+        <div class="admin-state" data-dashboard-state hidden></div>
+
+        <div class="admin-toolbar" style="margin-top:16px;margin-bottom:0;">
+          <button class="admin-btn admin-btn-primary" type="button" data-dashboard-refresh>刷新数据</button>
+          <a class="admin-btn admin-btn-ghost" href="audit-list.html">前往待审核新闻</a>
+        </div>
+
+        <p class="admin-hint">
+          说明：“已发布新闻数”统计 status = PUBLISHED 的稿件总量；“总阅读量”为 news.view_count 的累加值，
+          详情页每次访问已发布新闻都会原子累加。“总用户数”统计启用账号，“总评论数”统计正常评论。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
